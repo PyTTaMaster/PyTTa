@@ -80,4 +80,5 @@ Modules:
    intermodulation
    waterfall
    excitation
+   compression
    properties

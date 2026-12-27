@@ -120,6 +120,9 @@ Modules:
     * pytta.excitation:
         test signals with a controlled crest factor;
 
+    * pytta.compression:
+        compression and level linearity over a series of levels;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -172,6 +175,7 @@ from . import hearing_protection
 from . import intermodulation
 from . import waterfall
 from . import excitation
+from . import compression
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -210,6 +214,7 @@ __all__ = [  # Apps
            'intermodulation',
            'waterfall',
            'excitation',
+           'compression',
            'rooms',
 
            # Functions
