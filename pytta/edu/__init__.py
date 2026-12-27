@@ -44,6 +44,9 @@ Available modules:
 
     * pytta.edu.arrays:
         directivity of line arrays, the piston and first-order microphones;
+
+    * pytta.edu.vibration:
+        vibration isolation and the dynamic absorber;
 """
 
 from . import signals
@@ -57,5 +60,6 @@ from . import analogies
 from . import mufflers
 from . import boxes
 from . import arrays
+from . import vibration
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration']

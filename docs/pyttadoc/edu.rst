@@ -70,3 +70,9 @@ Directivity
 
 .. automodule:: pytta.edu.arrays
    :members:
+
+Vibration
+---------
+
+.. automodule:: pytta.edu.vibration
+   :members:
