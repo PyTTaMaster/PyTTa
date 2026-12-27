@@ -53,6 +53,9 @@ Available modules:
 
     * pytta.edu.tuning:
         temperaments, beats and the inharmonicity of strings;
+
+    * pytta.edu.steps:
+        calculations of the standards shown step by step;
 """
 
 from . import signals
@@ -69,5 +72,6 @@ from . import arrays
 from . import vibration
 from . import synthesis
 from . import tuning
+from . import steps
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps']

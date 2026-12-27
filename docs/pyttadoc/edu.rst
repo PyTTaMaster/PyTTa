@@ -88,3 +88,9 @@ Tuning
 
 .. automodule:: pytta.edu.tuning
    :members:
+
+Step by step
+------------
+
+.. automodule:: pytta.edu.steps
+   :members:
