@@ -1,0 +1,114 @@
+.. currentmodule:: pytta
+
+Teaching material
+=================
+
+.. automodule:: pytta.edu
+
+Signals
+-------
+
+.. automodule:: pytta.edu.signals
+   :members:
+
+Waves
+-----
+
+.. automodule:: pytta.edu.waves
+   :members:
+
+Listening experiments
+---------------------
+
+.. automodule:: pytta.edu.listening
+   :members:
+
+Comparison tests
+----------------
+
+.. automodule:: pytta.edu.comparison
+   :members:
+
+Room design
+-----------
+
+.. automodule:: pytta.edu.roomdesign
+   :members:
+
+Auralization
+------------
+
+.. automodule:: pytta.edu.auralization
+   :members:
+
+Sound insulation
+----------------
+
+.. automodule:: pytta.edu.insulation
+   :members:
+
+Electroacoustic analogies
+-------------------------
+
+.. automodule:: pytta.edu.analogies
+   :members:
+
+Silencers
+---------
+
+.. automodule:: pytta.edu.mufflers
+   :members:
+
+Loudspeaker boxes
+-----------------
+
+.. automodule:: pytta.edu.boxes
+   :members:
+
+Directivity
+-----------
+
+.. automodule:: pytta.edu.arrays
+   :members:
+
+Vibration
+---------
+
+.. automodule:: pytta.edu.vibration
+   :members:
+
+Synthesis and effects
+---------------------
+
+.. automodule:: pytta.edu.synthesis
+   :members:
+
+Tuning
+------
+
+.. automodule:: pytta.edu.tuning
+   :members:
+
+Step by step
+------------
+
+.. automodule:: pytta.edu.steps
+   :members:
+
+Answer checking
+---------------
+
+.. automodule:: pytta.edu.check
+   :members:
+
+Menu
+----
+
+.. automodule:: pytta.edu.menu
+   :members:
+
+Transducers
+-----------
+
+.. automodule:: pytta.edu.transducers
+   :members:
