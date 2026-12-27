@@ -46,3 +46,9 @@ Sound insulation
 
 .. automodule:: pytta.edu.insulation
    :members:
+
+Electroacoustic analogies
+-------------------------
+
+.. automodule:: pytta.edu.analogies
+   :members:

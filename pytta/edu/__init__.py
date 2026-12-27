@@ -32,6 +32,9 @@ Available modules:
 
     * pytta.edu.insulation:
         predicted sound insulation of single and double walls, with Rw;
+
+    * pytta.edu.analogies:
+        electrical, mechanical and acoustic analogies, with a circuit solver;
 """
 
 from . import signals
@@ -41,5 +44,6 @@ from . import comparison
 from . import roomdesign
 from . import auralization
 from . import insulation
+from . import analogies
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies']
