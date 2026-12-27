@@ -72,6 +72,63 @@ Modules:
     * pytta.iso3741:
         calculations according to the standard;
 
+    * pytta.interop:
+        conversion to and from pyfar signals;
+
+    * pytta.decay:
+        energy decays with several slopes (Xiang et al.);
+
+    * pytta.nonlinear:
+        harmonic responses with the synchronized swept sine;
+
+    * pytta.iso16283:
+        field measurement of sound insulation (ISO 16283);
+
+    * pytta.iso9613_2:
+        attenuation of sound outdoors (ISO 9613-2);
+
+    * pytta.speech:
+        speech intelligibility index and STOI;
+
+    * pytta.iso3744:
+        sound power level over a reflecting plane (ISO 3744);
+
+    * pytta.uncertainty:
+        measurement uncertainty by the GUM;
+
+    * pytta.nbr15575:
+        acoustic performance levels of dwellings (ABNT NBR 15575);
+
+    * pytta.noise_criteria:
+        NC, NR and RC ratings of room noise;
+
+    * pytta.nbr10151:
+        assessment of community noise (ABNT NBR 10151);
+
+    * pytta.occupational:
+        occupational exposure to noise (NR 15 and NHO 01);
+
+    * pytta.hearing_protection:
+        ratings of hearing protectors and the protected level;
+
+    * pytta.intermodulation:
+        intermodulation distortion with two tones (IEC 60268-3);
+
+    * pytta.waterfall:
+        cumulative spectral decay and burst decay;
+
+    * pytta.excitation:
+        test signals with a controlled crest factor;
+
+    * pytta.compression:
+        compression and level linearity over a series of levels;
+
+    * pytta.insitu:
+        in situ absorption by the subtraction method;
+
+    * pytta.damping:
+        loss factor of a mode by bandwidth, decay and circle fit;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -108,6 +165,25 @@ from . import generate
 from . import utils
 from . import rooms
 from . import iso3741
+from . import interop
+from . import decay
+from . import nonlinear
+from . import iso16283
+from . import iso9613_2
+from . import speech
+from . import iso3744
+from . import uncertainty
+from . import nbr15575
+from . import noise_criteria
+from . import nbr10151
+from . import occupational
+from . import hearing_protection
+from . import intermodulation
+from . import waterfall
+from . import excitation
+from . import compression
+from . import insitu
+from . import damping
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -130,6 +206,25 @@ __all__ = [  # Apps
            'generate',
            'utils',
            'iso3741',
+           'interop',
+           'decay',
+           'nonlinear',
+           'iso16283',
+           'iso9613_2',
+           'speech',
+           'iso3744',
+           'uncertainty',
+           'nbr15575',
+           'noise_criteria',
+           'nbr10151',
+           'occupational',
+           'hearing_protection',
+           'intermodulation',
+           'waterfall',
+           'excitation',
+           'compression',
+           'insitu',
+           'damping',
            'rooms',
 
            # Functions
