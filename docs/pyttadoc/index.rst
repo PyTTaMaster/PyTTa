@@ -64,4 +64,8 @@ Modules:
    functions
    generate
    rooms
+   interop
+   decay
+   nonlinear
+   iso16283
    properties

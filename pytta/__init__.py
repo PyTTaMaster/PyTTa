@@ -72,6 +72,18 @@ Modules:
     * pytta.iso3741:
         calculations according to the standard;
 
+    * pytta.interop:
+        conversion to and from pyfar signals;
+
+    * pytta.decay:
+        energy decays with several slopes (Xiang et al.);
+
+    * pytta.nonlinear:
+        harmonic responses with the synchronized swept sine;
+
+    * pytta.iso16283:
+        field measurement of sound insulation (ISO 16283);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -108,6 +120,10 @@ from . import generate
 from . import utils
 from . import rooms
 from . import iso3741
+from . import interop
+from . import decay
+from . import nonlinear
+from . import iso16283
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -130,6 +146,10 @@ __all__ = [  # Apps
            'generate',
            'utils',
            'iso3741',
+           'interop',
+           'decay',
+           'nonlinear',
+           'iso16283',
            'rooms',
 
            # Functions
