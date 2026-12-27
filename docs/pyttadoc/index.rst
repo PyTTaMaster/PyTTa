@@ -78,4 +78,5 @@ Modules:
    occupational
    hearing_protection
    intermodulation
+   waterfall
    properties

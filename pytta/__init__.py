@@ -114,6 +114,9 @@ Modules:
     * pytta.intermodulation:
         intermodulation distortion with two tones (IEC 60268-3);
 
+    * pytta.waterfall:
+        cumulative spectral decay and burst decay;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -164,6 +167,7 @@ from . import nbr10151
 from . import occupational
 from . import hearing_protection
 from . import intermodulation
+from . import waterfall
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -200,6 +204,7 @@ __all__ = [  # Apps
            'occupational',
            'hearing_protection',
            'intermodulation',
+           'waterfall',
            'rooms',
 
            # Functions
