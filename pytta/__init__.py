@@ -123,6 +123,9 @@ Modules:
     * pytta.compression:
         compression and level linearity over a series of levels;
 
+    * pytta.insitu:
+        in situ absorption by the subtraction method;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -176,6 +179,7 @@ from . import intermodulation
 from . import waterfall
 from . import excitation
 from . import compression
+from . import insitu
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -215,6 +219,7 @@ __all__ = [  # Apps
            'waterfall',
            'excitation',
            'compression',
+           'insitu',
            'rooms',
 
            # Functions

@@ -81,4 +81,5 @@ Modules:
    waterfall
    excitation
    compression
+   insitu
    properties
