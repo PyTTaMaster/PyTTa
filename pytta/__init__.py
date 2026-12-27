@@ -75,6 +75,9 @@ Modules:
     * pytta.interop:
         conversion to and from pyfar signals;
 
+    * pytta.decay:
+        energy decays with several slopes (Xiang et al.);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -112,6 +115,7 @@ from . import utils
 from . import rooms
 from . import iso3741
 from . import interop
+from . import decay
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -135,6 +139,7 @@ __all__ = [  # Apps
            'utils',
            'iso3741',
            'interop',
+           'decay',
            'rooms',
 
            # Functions

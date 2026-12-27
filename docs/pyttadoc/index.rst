@@ -65,4 +65,5 @@ Modules:
    generate
    rooms
    interop
+   decay
    properties
