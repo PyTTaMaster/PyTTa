@@ -141,6 +141,9 @@ Modules:
     * pytta.meter:
         block-based sound level meter and event logger;
 
+    * pytta.validation:
+        room acoustic parameters against decays of known parameters;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -200,6 +203,7 @@ from . import voice
 from . import exchange
 from . import reports
 from . import meter
+from . import validation
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -245,6 +249,7 @@ __all__ = [  # Apps
            'exchange',
            'reports',
            'meter',
+           'validation',
            'rooms',
 
            # Functions

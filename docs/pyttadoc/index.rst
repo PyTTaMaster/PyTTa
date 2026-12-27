@@ -87,4 +87,5 @@ Modules:
    exchange
    reports
    meter
+   validation
    properties
