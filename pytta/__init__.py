@@ -162,6 +162,9 @@ Modules:
     * pytta.microphone:
         frequency response correction of a measurement microphone;
 
+    * pytta.iec61260:
+        verification of fractional-octave-band filters against IEC 61260-1;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -228,6 +231,7 @@ from . import strength
 from . import frf
 from . import latency
 from . import microphone
+from . import iec61260
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -280,6 +284,7 @@ __all__ = [  # Apps
            'frf',
            'latency',
            'microphone',
+           'iec61260',
            'rooms',
 
            # Functions

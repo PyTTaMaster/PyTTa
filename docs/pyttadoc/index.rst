@@ -94,5 +94,6 @@ Modules:
    frf
    latency
    microphone
+   iec61260
    edu_pt
    properties
