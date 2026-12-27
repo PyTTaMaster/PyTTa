@@ -63,6 +63,9 @@ The controls of the windows can be shown in Brazilian Portuguese:
 
     * pytta.edu.check:
         automatic checking of the answers of a laboratory script;
+
+    * pytta.edu.menu:
+        the menu of the demonstrations, also as python -m pytta.edu;
 """
 
 from ._language import set_language, get_language
@@ -82,5 +85,6 @@ from . import synthesis
 from . import tuning
 from . import steps
 from . import check
+from . import menu
 
-__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check']
+__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check', 'menu']

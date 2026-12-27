@@ -100,3 +100,9 @@ Answer checking
 
 .. automodule:: pytta.edu.check
    :members:
+
+Menu
+----
+
+.. automodule:: pytta.edu.menu
+   :members:
