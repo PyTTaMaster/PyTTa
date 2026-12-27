@@ -76,3 +76,9 @@ Vibration
 
 .. automodule:: pytta.edu.vibration
    :members:
+
+Synthesis and effects
+---------------------
+
+.. automodule:: pytta.edu.synthesis
+   :members:

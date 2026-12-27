@@ -47,6 +47,9 @@ Available modules:
 
     * pytta.edu.vibration:
         vibration isolation and the dynamic absorber;
+
+    * pytta.edu.synthesis:
+        additive, FM and plucked-string synthesis, a reverberator, an equalizer and a compressor;
 """
 
 from . import signals
@@ -61,5 +64,6 @@ from . import mufflers
 from . import boxes
 from . import arrays
 from . import vibration
+from . import synthesis
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis']
