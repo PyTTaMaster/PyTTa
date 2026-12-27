@@ -41,6 +41,9 @@ Available modules:
 
     * pytta.edu.boxes:
         a loudspeaker in a sealed or vented box from its Thiele-Small parameters;
+
+    * pytta.edu.arrays:
+        directivity of line arrays, the piston and first-order microphones;
 """
 
 from . import signals
@@ -53,5 +56,6 @@ from . import insulation
 from . import analogies
 from . import mufflers
 from . import boxes
+from . import arrays
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays']

@@ -64,3 +64,9 @@ Loudspeaker boxes
 
 .. automodule:: pytta.edu.boxes
    :members:
+
+Directivity
+-----------
+
+.. automodule:: pytta.edu.arrays
+   :members:
