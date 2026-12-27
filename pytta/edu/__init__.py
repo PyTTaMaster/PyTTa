@@ -17,9 +17,13 @@ Available modules:
 
     * pytta.edu.waves:
         standing waves, beats, interference, the Doppler effect and room modes;
+
+    * pytta.edu.listening:
+        adaptive threshold measurements, the psychometric function and hearing demonstrations;
 """
 
 from . import signals
 from . import waves
+from . import listening
 
-__all__ = ['signals', 'waves']
+__all__ = ['signals', 'waves', 'listening']
