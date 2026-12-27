@@ -1,0 +1,66 @@
+.. currentmodule:: pytta
+
+Teaching material
+=================
+
+.. automodule:: pytta.edu
+
+Signals
+-------
+
+.. automodule:: pytta.edu.signals
+   :members:
+
+Waves
+-----
+
+.. automodule:: pytta.edu.waves
+   :members:
+
+Listening experiments
+---------------------
+
+.. automodule:: pytta.edu.listening
+   :members:
+
+Comparison tests
+----------------
+
+.. automodule:: pytta.edu.comparison
+   :members:
+
+Room design
+-----------
+
+.. automodule:: pytta.edu.roomdesign
+   :members:
+
+Auralization
+------------
+
+.. automodule:: pytta.edu.auralization
+   :members:
+
+Sound insulation
+----------------
+
+.. automodule:: pytta.edu.insulation
+   :members:
+
+Electroacoustic analogies
+-------------------------
+
+.. automodule:: pytta.edu.analogies
+   :members:
+
+Silencers
+---------
+
+.. automodule:: pytta.edu.mufflers
+   :members:
+
+Loudspeaker boxes
+-----------------
+
+.. automodule:: pytta.edu.boxes
+   :members:
