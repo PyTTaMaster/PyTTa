@@ -82,3 +82,9 @@ Synthesis and effects
 
 .. automodule:: pytta.edu.synthesis
    :members:
+
+Tuning
+------
+
+.. automodule:: pytta.edu.tuning
+   :members:

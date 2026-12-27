@@ -50,6 +50,9 @@ Available modules:
 
     * pytta.edu.synthesis:
         additive, FM and plucked-string synthesis, a reverberator, an equalizer and a compressor;
+
+    * pytta.edu.tuning:
+        temperaments, beats and the inharmonicity of strings;
 """
 
 from . import signals
@@ -65,5 +68,6 @@ from . import boxes
 from . import arrays
 from . import vibration
 from . import synthesis
+from . import tuning
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning']
