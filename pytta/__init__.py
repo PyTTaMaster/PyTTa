@@ -126,6 +126,9 @@ Modules:
     * pytta.insitu:
         in situ absorption by the subtraction method;
 
+    * pytta.damping:
+        loss factor of a mode by bandwidth, decay and circle fit;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -180,6 +183,7 @@ from . import waterfall
 from . import excitation
 from . import compression
 from . import insitu
+from . import damping
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -220,6 +224,7 @@ __all__ = [  # Apps
            'excitation',
            'compression',
            'insitu',
+           'damping',
            'rooms',
 
            # Functions

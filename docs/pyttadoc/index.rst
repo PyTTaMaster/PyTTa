@@ -82,4 +82,5 @@ Modules:
    excitation
    compression
    insitu
+   damping
    properties
