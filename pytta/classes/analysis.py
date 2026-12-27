@@ -957,7 +957,8 @@ class RoomAnalysis(Analysis):
                  plotLundeby: bool = False,
                  bypassLundeby: bool = False,
                  suppressWarnings: bool = True,
-                 ircut: float = None, **kwargs):
+                 ircut: float = None,
+                 edcMethod: str = 'cutWithCorrection', **kwargs):
         _ir = ir.IR if type(ir) == ImpulsiveResponse else ir
         minBand = freq_to_band(minFreq, nthOct, 1000, 10)
         maxBand = freq_to_band(maxFreq, nthOct, 1000, 10)
@@ -966,6 +967,7 @@ class RoomAnalysis(Analysis):
         self.ir = crop_IR(_ir, ircut)
         self._params, self.listEDC, self.fhSignal = self.estimate_energy_parameters(self.ir, self.bands, plotLundeby,
                                                        bypassLundeby, suppressWarnings,
+                                                       edcMethod=edcMethod,
                                                        nthOct=nthOct, minFreq=minFreq,
                                                        maxFreq=maxFreq)
         return
@@ -974,7 +976,9 @@ class RoomAnalysis(Analysis):
     def estimate_energy_parameters(ir: SignalObj, bands: np.ndarray,
                                    plotLundeby: bool = False,
                                    bypassLundeby: bool = False,
-                                   suppressWarnings: bool = False, **kwargs):
+                                   suppressWarnings: bool = False,
+                                   edcMethod: str = 'cutWithCorrection',
+                                   **kwargs):
         """
         Estimate the Impulse Response energy parameters.
 
@@ -993,7 +997,9 @@ class RoomAnalysis(Analysis):
             A dict with parameters by name.
 
         """
-        listEDC, fhSignal = cumulative_integration(ir, bypassLundeby, plotLundeby, suppressWarnings, **kwargs)
+        listEDC, fhSignal, listLundeby = cumulative_integration(
+            ir, bypassLundeby, plotLundeby, suppressWarnings,
+            edcMethod=edcMethod, **kwargs)
         params = {}
         params['rms'] = fhSignal.rms()
         params['SPL'] = fhSignal.spl()
@@ -1005,6 +1011,13 @@ class RoomAnalysis(Analysis):
         params['EDT'] = reverberation_time('EDT', listEDC)
         params['T20'] = reverberation_time(20, listEDC)
         params['T30'] = reverberation_time(30, listEDC)
+        # peak-to-noise ratio: peak of the squared band response over the
+        # background noise level found by Lundeby (nan without it)
+        noise = np.array([p[3] if p is not None and p[3] > 0 else np.nan
+                          for p in listLundeby], dtype=float)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            params['PSNR'] = 10 * np.log10(
+                np.max(fhSignal.timeSignal ** 2, axis=0) / noise)
         # self._params['BR'], self._params['TR'] = timbre_ratios(self.T20)
         return params, listEDC, fhSignal
 
@@ -1062,6 +1075,127 @@ class RoomAnalysis(Analysis):
     def T30(self):
         """Reverberation time with 30 dB decay, by frequency `band`."""
         return self._params['T30']
+
+    @property
+    def PSNR(self):
+        """Peak-to-noise ratio by band, in dB: the peak of the squared band
+        response over the background noise level found by Lundeby; nan
+        with edcMethod='noCut'."""
+        return self._params['PSNR']
+
+    def timbre_ratios(self, param: str = 'T30'):
+        """
+        Bass ratio and treble ratio (Beranek) from the reverberation time
+        `param` of the octave bands: BR = (T125 + T250) / (T500 + T1000),
+        TR = (T2000 + T4000) / (T500 + T1000). nan when a band is missing.
+        """
+        bands, rt = np.asarray(self.bands), self._params[param]
+
+        def get(f):                       # band within 6 % of the nominal f
+            near = np.flatnonzero(np.isclose(bands, f, rtol=0.06))
+            return rt[near[0]] if near.size else np.nan
+        mid = get(500) + get(1000)
+        return (get(125) + get(250)) / mid, (get(2000) + get(4000)) / mid
+
+    def uncertainty(self, param: str = 'T30', numPositions: int = 1,
+                    numDecays: int = 10) -> np.ndarray:
+        """
+        Standard deviation of T20 or T30 by band, from ISO 3382-1:2009,
+        Equations (4) and (5): sigma(T) = k T sqrt((1 + c / n) / (N B T)),
+        with k, c = 0.88, 1.90 for T20 and 0.55, 1.52 for T30.
+
+        * param ('T30'), (str): 'T20' or 'T30';
+        * numPositions (1), (int): N, independent source and receiver
+          positions averaged;
+        * numDecays (10), (int): n, decays measured in each position; an
+          impulse response counts as n = 10 (clause 7.2).
+
+        B is the bandwidth of the band filter, fc (2**(1/(2 nthOct)) -
+        2**(-1/(2 nthOct))): 0.71 fc for octaves and 0.23 fc for thirds.
+        """
+        if param not in ('T20', 'T30'):
+            raise ValueError("param must be 'T20' or 'T30'.")
+        k, c = (0.88, 1.90) if param == 'T20' else (0.55, 1.52)
+        rt = self._params[param]
+        half = 2 ** (1 / (2 * self.nthOct))
+        B = np.asarray(self.bands) * (half - 1 / half)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return k * rt * np.sqrt((1 + c / numDecays)
+                                    / (numPositions * B * rt))
+
+    def nonlinearity(self, param: str = 'T30') -> np.ndarray:
+        """
+        Non-linearity parameter xi of the decay curve by band, in per
+        mille, over the evaluation range of `param` ('EDT', 'T20' or
+        'T30'): xi = 1000 (1 - r**2), ISO 3382-2:2008, Equation (B.3).
+        Typical values are 0 to 5; above 10 the curve is far from a
+        straight line and the reverberation time may be suspicious.
+        """
+        if param not in ('EDT', 'T20', 'T30'):
+            raise ValueError("param must be 'EDT', 'T20' or 'T30'.")
+        return decay_nonlinearity(param if param == 'EDT' else param[1:],
+                                  self.listEDC)
+
+    @property
+    def curvature(self) -> np.ndarray:
+        """
+        Curvature parameter C of the decay curve by band, in percent:
+        C = 100 (T30 / T20 - 1), ISO 3382-2:2008, Equation (B.4). Typical
+        values are 0 to 5; above 10 the curve is far from a straight line,
+        and a negative value may indicate an error in the measurement.
+        """
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return 100 * (self.T30.astype(float) / self.T20 - 1)
+
+    @property
+    def dynamicRange(self) -> np.ndarray:
+        """
+        Level of the start of the decay above the background noise by
+        band, in dB: the highest mean square of the band response in
+        10 ms over the noise level found by Lundeby. It is lower than
+        `PSNR`, which takes the highest sample. nan when the noise level
+        is not known (bypassLundeby=True or edcMethod='noCut').
+        """
+        squared = np.asarray(self.fhSignal.timeSignal, dtype=float)**2
+        width = max(int(round(0.010 * self.fhSignal.samplingRate)), 1)
+        summed = np.cumsum(np.vstack([np.zeros((1, squared.shape[1])),
+                                      squared]), axis=0)
+        start = np.max(summed[width:] - summed[:-width], axis=0) / width
+        noise = np.max(squared, axis=0) / 10**(self.PSNR / 10)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return 10 * np.log10(start / noise)
+
+    def decay_check(self, param: str = 'T30') -> dict:
+        """
+        Tell by band whether the decay curve supports the reverberation
+        time `param` ('T20' or 'T30'). Returns a dict of boolean arrays:
+
+        * 'range': the decay starts at least 35 dB (T20) or 45 dB (T30)
+          above the background noise, ISO 3382-1:2009, 5.3.3
+          (`dynamicRange`). False when the noise level is not known;
+        * 'nonlinearity': xi is at most 10 per mille (`nonlinearity`);
+        * 'curvature': C is from -10 to 10 % (`curvature`);
+        * 'valid': the three above.
+
+        The upper limits of xi and C are the ones that ISO 3382-2:2008,
+        Annex B, gives for integrated impulse responses. The annex says
+        that a negative C should not occur. In one impulse response T20
+        and T30 scatter by a few percent each (`uncertainty`), so a small
+        negative C is expected, and the lower limit of -10 % used here is
+        a choice of this function and is not in the standard. The annex
+        is informative: a band that fails deserves a look at its decay
+        curve.
+        """
+        if param not in ('T20', 'T30'):
+            raise ValueError("param must be 'T20' or 'T30'.")
+        with np.errstate(invalid='ignore'):
+            check = {'range': self.dynamicRange >= (35 if param == 'T20'
+                                                    else 45),
+                     'nonlinearity': self.nonlinearity(param) <= 10,
+                     'curvature': np.abs(self.curvature) <= 10}
+        check['valid'] = check['range'] & check['nonlinearity'] \
+            & check['curvature']
+        return check
 
     # @property
     # def BR(self):
@@ -1401,9 +1535,31 @@ def _Lundeby_correction(band, timeSignal, samplingRate, numSamples,
 # @njit
 def energy_decay_calculation(band, timeSignal, timeVector, samplingRate,
                              numSamples, numChannels, timeLength, bypassLundeby,
-                             suppressWarnings=True):
-    """Calculate the Energy Decay Curve."""
-    if bypassLundeby is False:
+                             suppressWarnings=True,
+                             edcMethod='cutWithCorrection'):
+    """
+    Calculate the Energy Decay Curve by backward integration, with one of
+    the noise compensations of ISO 3382-1 (Guski and Vorlaender, 2013):
+
+        * 'cutWithCorrection': truncate at the intersection of the decay
+          with the background noise (Lundeby et al., 1995) and add the
+          energy of the decay beyond it;
+        * 'justCut': truncate at the intersection, with no correction;
+        * 'noCut': integrate the whole response, noise included;
+        * 'subtractNoise': subtract the background noise level from the
+          squared response and integrate the whole of it (Chu, 1978).
+
+    bypassLundeby=True is the 'noCut' method.
+    """
+    methods = ('cutWithCorrection', 'justCut', 'noCut', 'subtractNoise')
+    if edcMethod not in methods:
+        raise ValueError(f'edcMethod must be one of {methods}.')
+    if bypassLundeby:
+        edcMethod = 'noCut'
+    if edcMethod == 'noCut':
+        lundebyParams = None
+        interIdx, lateRT, BGL = 0, 1, 0
+    else:
         lundebyParams = \
             _Lundeby_correction(band,
                                 timeSignal,
@@ -1414,22 +1570,18 @@ def energy_decay_calculation(band, timeSignal, timeVector, samplingRate,
                                 suppressWarnings=suppressWarnings)
         _, c1, interIdx, BGL = lundebyParams
         lateRT = -60/c1 if c1 != 0 else 0
-    else:
-        interIdx = 0
-        lateRT = 1
-
-    if interIdx == 0:
+    if interIdx == 0 or edcMethod == 'subtractNoise':
         interIdx = -1
-
     truncatedTimeSignal = timeSignal[:interIdx, 0]
     truncatedTimeVector = timeVector[:interIdx]
-
     if lateRT != 0.0:
-        if not bypassLundeby:
+        if edcMethod == 'cutWithCorrection':
             C = samplingRate*BGL*lateRT/(6*np.log(10))
         else:
             C = 0
         sqrInv = truncatedTimeSignal[::-1]**2
+        if edcMethod == 'subtractNoise':
+            sqrInv = sqrInv - BGL
         energyDecayFull = np.cumsum(sqrInv)[::-1] + C
         energyDecay = energyDecayFull/energyDecayFull[0]
     else:
@@ -1444,6 +1596,7 @@ def cumulative_integration(inputSignal,
                            bypassLundeby,
                            plotLundebyResults,
                            suppressWarnings=True,
+                           edcMethod='cutWithCorrection',
                            **kwargs):
     """Cumulative integration with proper corrections."""
 
@@ -1473,6 +1626,7 @@ def cumulative_integration(inputSignal,
                 freqRange=[kwargs['minFreq'],
                            kwargs['maxFreq']])[:, 1]
     listEDC = []
+    listLundeby = []
     for ch in range(hSignal.numChannels):
         signal = hSignal[ch]
         band = bands[ch]
@@ -1485,13 +1639,15 @@ def cumulative_integration(inputSignal,
                                      signal.numChannels,
                                      signal.timeLength,
                                      bypassLundeby,
-                                     suppressWarnings=suppressWarnings)
+                                     suppressWarnings=suppressWarnings,
+                                     edcMethod=edcMethod)
         listEDC.append((energyDecay, energyVector))
-        if plotLundebyResults:  # Placed here because Numba can't handle plots.
+        listLundeby.append(lundebyParams)
+        if plotLundebyResults and lundebyParams is not None:
             # plot_lundeby(band, timeVector, timeSignal,  samplingRate,
             #             lundebyParams)
             plot_lundeby()
-    return listEDC, hSignal
+    return listEDC, hSignal, listLundeby
 
 # @njit
 def reverb_time_regression(energyDecay, energyVector, upperLim, lowerLim):
@@ -1528,6 +1684,43 @@ def reverberation_time(decay, listEDC):
         edc, edv = ED
         RT.append(reverb_time_regression(edc, edv, y1, y2))
     return np.array(RT, dtype='float32')
+
+
+def decay_nonlinearity(decay, listEDC):
+    """
+    Non-linearity parameter of the decay curves, in per mille.
+
+    ISO 3382-2:2008, Annex B.2: xi = 1000 (1 - r**2), where r is the
+    correlation coefficient of the straight line fitted to the decay curve
+    in the evaluation range (Equations B.1 to B.3). A straight curve gives
+    0; the standard takes 0 to 5 as typical and values above 10 as a curve
+    far from a straight line.
+
+    The evaluation range is the one of `reverberation_time`: 'EDT', or the
+    decay in dB below -5 dB, e.g. 20 or 30. nan where the range is not in
+    the curve.
+    """
+    if decay in ['EDT', 'edt']:
+        upperLim, lowerLim = 0, -10
+    else:
+        upperLim, lowerLim = -5, -5 - int(decay)
+    xi = []
+    for energyDecay, energyVector in listEDC:
+        xi.append(np.nan)
+        if not np.any(energyDecay):
+            continue
+        with np.errstate(divide='ignore'):
+            level = 10*np.log10(energyDecay)
+        first = np.where(level >= upperLim)[0][-1]
+        last = np.where(level >= lowerLim)[0][-1]
+        if last - first < 3:
+            continue
+        x, L = energyVector[first:last], level[first:last]
+        fit = np.polyval(np.polyfit(x, L, 1), x)
+        total = np.sum((L - L.mean())**2)
+        if total > 0:
+            xi[-1] = 1000 * (1 - np.sum((fit - L.mean())**2) / total)
+    return np.array(xi, dtype=float)
 
 
 def definition(listEDC: list, fs: int, t: int = 50) -> np.ndarray:
