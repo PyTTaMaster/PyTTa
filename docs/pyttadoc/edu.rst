@@ -10,3 +10,9 @@ Signals
 
 .. automodule:: pytta.edu.signals
    :members:
+
+Waves
+-----
+
+.. automodule:: pytta.edu.waves
+   :members:

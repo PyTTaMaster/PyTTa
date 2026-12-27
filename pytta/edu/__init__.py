@@ -14,8 +14,12 @@ Available modules:
     * pytta.edu.signals:
         sampling and aliasing, quantization, windows and leakage,
         convolution step by step;
+
+    * pytta.edu.waves:
+        standing waves, beats, interference, the Doppler effect and room modes;
 """
 
 from . import signals
+from . import waves
 
-__all__ = ['signals']
+__all__ = ['signals', 'waves']
