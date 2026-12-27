@@ -68,4 +68,5 @@ Modules:
    decay
    nonlinear
    iso16283
+   iso9613_2
    properties

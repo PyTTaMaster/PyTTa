@@ -84,6 +84,9 @@ Modules:
     * pytta.iso16283:
         field measurement of sound insulation (ISO 16283);
 
+    * pytta.iso9613_2:
+        attenuation of sound outdoors (ISO 9613-2);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -124,6 +127,7 @@ from . import interop
 from . import decay
 from . import nonlinear
 from . import iso16283
+from . import iso9613_2
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -150,6 +154,7 @@ __all__ = [  # Apps
            'decay',
            'nonlinear',
            'iso16283',
+           'iso9613_2',
            'rooms',
 
            # Functions
