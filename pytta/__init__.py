@@ -96,6 +96,9 @@ Modules:
     * pytta.uncertainty:
         measurement uncertainty by the GUM;
 
+    * pytta.nbr15575:
+        acoustic performance levels of dwellings (ABNT NBR 15575);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -140,6 +143,7 @@ from . import iso9613_2
 from . import speech
 from . import iso3744
 from . import uncertainty
+from . import nbr15575
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -170,6 +174,7 @@ __all__ = [  # Apps
            'speech',
            'iso3744',
            'uncertainty',
+           'nbr15575',
            'rooms',
 
            # Functions

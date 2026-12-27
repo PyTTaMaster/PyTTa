@@ -72,4 +72,5 @@ Modules:
    speech
    iso3744
    uncertainty
+   nbr15575
    properties
