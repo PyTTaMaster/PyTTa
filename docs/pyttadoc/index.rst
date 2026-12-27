@@ -95,5 +95,6 @@ Modules:
    latency
    microphone
    iec61260
+   hearing
    edu_pt
    properties

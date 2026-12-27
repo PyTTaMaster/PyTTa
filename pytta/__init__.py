@@ -165,6 +165,9 @@ Modules:
     * pytta.iec61260:
         verification of fractional-octave-band filters against IEC 61260-1;
 
+    * pytta.hearing:
+        thresholds of hearing (ISO 389-7) and equal-loudness contours (ISO 226);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -232,6 +235,7 @@ from . import frf
 from . import latency
 from . import microphone
 from . import iec61260
+from . import hearing
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -285,6 +289,7 @@ __all__ = [  # Apps
            'latency',
            'microphone',
            'iec61260',
+           'hearing',
            'rooms',
 
            # Functions
