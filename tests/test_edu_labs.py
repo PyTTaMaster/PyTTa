@@ -82,7 +82,7 @@ class TestLabs(unittest.TestCase):
     def test_every_script_runs_and_checks_its_exercises(self):
         # As handed to the student, with the answers left blank, every
         # cell runs, each exercise is checked against a finite value, and
-        # none counts as correct.
+        # none counts as correct. Each script has at least six exercises.
         for path in LABS:
             checker.reset()
             with open(path, encoding='utf-8') as file:
@@ -92,7 +92,7 @@ class TestLabs(unittest.TestCase):
                 if cell['cell_type'] == 'code':
                     exec(''.join(cell['source']), namespace)
             name = os.path.basename(path)
-            self.assertGreaterEqual(len(checker.history), 3, name)
+            self.assertGreaterEqual(len(checker.history), 6, name)
             for entry in checker.history:
                 self.assertTrue(np.all(np.isfinite(entry['expected'])), name)
                 self.assertFalse(entry['correct'], name)

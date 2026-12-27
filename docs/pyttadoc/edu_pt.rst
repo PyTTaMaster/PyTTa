@@ -118,14 +118,20 @@ Roteiros de laboratório
 A pasta ``examples/edu`` tem cinco notebooks, um por disciplina, com
 explicação, demonstrações e exercícios de resposta conferida:
 
-* ``01_sinais.ipynb``: amostragem, quantização e janelas;
-* ``02_salas.ipynb``: tempo de reverberação e auralização;
+* ``01_sinais.ipynb``: amostragem, quantização, dither, janelas e
+  convolução;
+* ``02_salas.ipynb``: tempo de reverberação, auralização e modos da
+  sala;
 * ``03_eletroacustica.ipynb``: analogias eletroacústicas, o alto-falante
-  como circuito e a caixa selada;
+  como circuito, a caixa selada, o muffler e as cápsulas de microfone;
 * ``04_controle_de_ruido.ipynb``: lei da massa, parede dupla, câmara de
-  expansão e isolamento de vibrações;
-* ``05_psicoacustica.ipynb``: escada adaptativa, função psicométrica e
-  teste ABX.
+  expansão, ressonadores, isolamento de vibrações e absorvedor dinâmico;
+* ``05_psicoacustica.ipynb``: escada adaptativa, função psicométrica,
+  testes ABX e MUSHRA, fundamental ausente e precedência.
+
+Cada roteiro tem de seis a sete exercícios. As demonstrações aparecem
+com controles deslizantes do próprio notebook, por
+``pytta.edu.notebook.show``, quando o ``ipywidgets`` está instalado.
 
 Em cada exercício o estudante troca ``...`` pelo seu cálculo e a função
 ``pytta.edu.check.check`` diz se a resposta está certa, alta ou baixa, com
