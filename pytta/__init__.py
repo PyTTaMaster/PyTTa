@@ -102,6 +102,9 @@ Modules:
     * pytta.noise_criteria:
         NC, NR and RC ratings of room noise;
 
+    * pytta.nbr10151:
+        assessment of community noise (ABNT NBR 10151);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -148,6 +151,7 @@ from . import iso3744
 from . import uncertainty
 from . import nbr15575
 from . import noise_criteria
+from . import nbr10151
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -180,6 +184,7 @@ __all__ = [  # Apps
            'uncertainty',
            'nbr15575',
            'noise_criteria',
+           'nbr10151',
            'rooms',
 
            # Functions
