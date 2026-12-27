@@ -89,5 +89,6 @@ Modules:
    meter
    validation
    edu
+   iso3745
    edu_pt
    properties

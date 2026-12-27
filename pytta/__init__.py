@@ -147,6 +147,9 @@ Modules:
     * pytta.edu:
         teaching material: calculations and interactive demonstrations;
 
+    * pytta.iso3745:
+        sound power level in anechoic and hemi-anechoic rooms (ISO 3745);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -208,6 +211,7 @@ from . import reports
 from . import meter
 from . import validation
 from . import edu
+from . import iso3745
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -255,6 +259,7 @@ __all__ = [  # Apps
            'meter',
            'validation',
            'edu',
+           'iso3745',
            'rooms',
 
            # Functions
