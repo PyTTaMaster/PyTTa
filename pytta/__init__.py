@@ -117,6 +117,9 @@ Modules:
     * pytta.waterfall:
         cumulative spectral decay and burst decay;
 
+    * pytta.excitation:
+        test signals with a controlled crest factor;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -168,6 +171,7 @@ from . import occupational
 from . import hearing_protection
 from . import intermodulation
 from . import waterfall
+from . import excitation
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -205,6 +209,7 @@ __all__ = [  # Apps
            'hearing_protection',
            'intermodulation',
            'waterfall',
+           'excitation',
            'rooms',
 
            # Functions

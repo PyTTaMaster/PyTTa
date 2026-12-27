@@ -79,4 +79,5 @@ Modules:
    hearing_protection
    intermodulation
    waterfall
+   excitation
    properties
