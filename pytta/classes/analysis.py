@@ -1123,6 +1123,80 @@ class RoomAnalysis(Analysis):
             return k * rt * np.sqrt((1 + c / numDecays)
                                     / (numPositions * B * rt))
 
+    def nonlinearity(self, param: str = 'T30') -> np.ndarray:
+        """
+        Non-linearity parameter xi of the decay curve by band, in per
+        mille, over the evaluation range of `param` ('EDT', 'T20' or
+        'T30'): xi = 1000 (1 - r**2), ISO 3382-2:2008, Equation (B.3).
+        Typical values are 0 to 5; above 10 the curve is far from a
+        straight line and the reverberation time may be suspicious.
+        """
+        if param not in ('EDT', 'T20', 'T30'):
+            raise ValueError("param must be 'EDT', 'T20' or 'T30'.")
+        return decay_nonlinearity(param if param == 'EDT' else param[1:],
+                                  self.listEDC)
+
+    @property
+    def curvature(self) -> np.ndarray:
+        """
+        Curvature parameter C of the decay curve by band, in percent:
+        C = 100 (T30 / T20 - 1), ISO 3382-2:2008, Equation (B.4). Typical
+        values are 0 to 5; above 10 the curve is far from a straight line,
+        and a negative value may indicate an error in the measurement.
+        """
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return 100 * (self.T30.astype(float) / self.T20 - 1)
+
+    @property
+    def dynamicRange(self) -> np.ndarray:
+        """
+        Level of the start of the decay above the background noise by
+        band, in dB: the highest mean square of the band response in
+        10 ms over the noise level found by Lundeby. It is lower than
+        `PSNR`, which takes the highest sample. nan when the noise level
+        is not known (bypassLundeby=True or edcMethod='noCut').
+        """
+        squared = np.asarray(self.fhSignal.timeSignal, dtype=float)**2
+        width = max(int(round(0.010 * self.fhSignal.samplingRate)), 1)
+        summed = np.cumsum(np.vstack([np.zeros((1, squared.shape[1])),
+                                      squared]), axis=0)
+        start = np.max(summed[width:] - summed[:-width], axis=0) / width
+        noise = np.max(squared, axis=0) / 10**(self.PSNR / 10)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return 10 * np.log10(start / noise)
+
+    def decay_check(self, param: str = 'T30') -> dict:
+        """
+        Tell by band whether the decay curve supports the reverberation
+        time `param` ('T20' or 'T30'). Returns a dict of boolean arrays:
+
+        * 'range': the decay starts at least 35 dB (T20) or 45 dB (T30)
+          above the background noise, ISO 3382-1:2009, 5.3.3
+          (`dynamicRange`). False when the noise level is not known;
+        * 'nonlinearity': xi is at most 10 per mille (`nonlinearity`);
+        * 'curvature': C is from -10 to 10 % (`curvature`);
+        * 'valid': the three above.
+
+        The upper limits of xi and C are the ones that ISO 3382-2:2008,
+        Annex B, gives for integrated impulse responses. The annex says
+        that a negative C should not occur. In one impulse response T20
+        and T30 scatter by a few percent each (`uncertainty`), so a small
+        negative C is expected, and the lower limit of -10 % used here is
+        a choice of this function and is not in the standard. The annex
+        is informative: a band that fails deserves a look at its decay
+        curve.
+        """
+        if param not in ('T20', 'T30'):
+            raise ValueError("param must be 'T20' or 'T30'.")
+        with np.errstate(invalid='ignore'):
+            check = {'range': self.dynamicRange >= (35 if param == 'T20'
+                                                    else 45),
+                     'nonlinearity': self.nonlinearity(param) <= 10,
+                     'curvature': np.abs(self.curvature) <= 10}
+        check['valid'] = check['range'] & check['nonlinearity'] \
+            & check['curvature']
+        return check
+
     # @property
     # def BR(self):
     #     """Reverberation time with 30 dB decay, by frequency `band`."""
@@ -1610,6 +1684,43 @@ def reverberation_time(decay, listEDC):
         edc, edv = ED
         RT.append(reverb_time_regression(edc, edv, y1, y2))
     return np.array(RT, dtype='float32')
+
+
+def decay_nonlinearity(decay, listEDC):
+    """
+    Non-linearity parameter of the decay curves, in per mille.
+
+    ISO 3382-2:2008, Annex B.2: xi = 1000 (1 - r**2), where r is the
+    correlation coefficient of the straight line fitted to the decay curve
+    in the evaluation range (Equations B.1 to B.3). A straight curve gives
+    0; the standard takes 0 to 5 as typical and values above 10 as a curve
+    far from a straight line.
+
+    The evaluation range is the one of `reverberation_time`: 'EDT', or the
+    decay in dB below -5 dB, e.g. 20 or 30. nan where the range is not in
+    the curve.
+    """
+    if decay in ['EDT', 'edt']:
+        upperLim, lowerLim = 0, -10
+    else:
+        upperLim, lowerLim = -5, -5 - int(decay)
+    xi = []
+    for energyDecay, energyVector in listEDC:
+        xi.append(np.nan)
+        if not np.any(energyDecay):
+            continue
+        with np.errstate(divide='ignore'):
+            level = 10*np.log10(energyDecay)
+        first = np.where(level >= upperLim)[0][-1]
+        last = np.where(level >= lowerLim)[0][-1]
+        if last - first < 3:
+            continue
+        x, L = energyVector[first:last], level[first:last]
+        fit = np.polyval(np.polyfit(x, L, 1), x)
+        total = np.sum((L - L.mean())**2)
+        if total > 0:
+            xi[-1] = 1000 * (1 - np.sum((fit - L.mean())**2) / total)
+    return np.array(xi, dtype=float)
 
 
 def definition(listEDC: list, fs: int, t: int = 50) -> np.ndarray:
