@@ -75,4 +75,5 @@ Modules:
    nbr15575
    noise_criteria
    nbr10151
+   occupational
    properties

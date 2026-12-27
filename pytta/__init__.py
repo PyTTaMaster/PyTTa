@@ -105,6 +105,9 @@ Modules:
     * pytta.nbr10151:
         assessment of community noise (ABNT NBR 10151);
 
+    * pytta.occupational:
+        occupational exposure to noise (NR 15 and NHO 01);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -152,6 +155,7 @@ from . import uncertainty
 from . import nbr15575
 from . import noise_criteria
 from . import nbr10151
+from . import occupational
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -185,6 +189,7 @@ __all__ = [  # Apps
            'nbr15575',
            'noise_criteria',
            'nbr10151',
+           'occupational',
            'rooms',
 
            # Functions
