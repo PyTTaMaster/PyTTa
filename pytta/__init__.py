@@ -135,6 +135,9 @@ Modules:
     * pytta.exchange:
         text files of other measurement programs (FRD, ZMA, REW);
 
+    * pytta.reports:
+        test reports of field sound insulation (ISO 16283-1);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -192,6 +195,7 @@ from . import insitu
 from . import damping
 from . import voice
 from . import exchange
+from . import reports
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -235,6 +239,7 @@ __all__ = [  # Apps
            'damping',
            'voice',
            'exchange',
+           'reports',
            'rooms',
 
            # Functions

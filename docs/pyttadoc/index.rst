@@ -85,4 +85,5 @@ Modules:
    damping
    voice
    exchange
+   reports
    properties
