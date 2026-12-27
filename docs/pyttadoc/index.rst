@@ -64,4 +64,10 @@ Modules:
    functions
    generate
    rooms
+   interop
+   decay
+   nonlinear
+   iso16283
+   iso9613_2
+   speech
    properties
