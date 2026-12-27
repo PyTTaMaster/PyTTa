@@ -114,6 +114,7 @@ class Demo(object):
                     translate('Play'))
                 self._playButton.on_clicked(lambda event: self.play())
         self.draw()
+        self._translate_plots()
         if show:
             plt.show(block=False)
 
@@ -152,9 +153,28 @@ class Demo(object):
                              % sorted(list(self._limits)
                                       + list(self._options)))
 
+    def _translate_plots(self):
+        # Axis labels, legends and text ticks in the language set. It
+        # runs after every drawing, because a demonstration may write
+        # them again.
+        for axes in self.figure.axes:
+            axes.set_xlabel(translate(axes.get_xlabel()))
+            axes.set_ylabel(translate(axes.get_ylabel()))
+            legend = axes.get_legend()
+            if legend is not None:
+                for text in legend.get_texts():
+                    text.set_text(translate(text.get_text()))
+            for axis in (axes.xaxis, axes.yaxis):
+                labels = [tick.get_text() for tick in axis.get_ticklabels()]
+                shown = [translate(label) for label in labels]
+                if shown != labels:
+                    axis.set_ticks(axis.get_ticklocs())
+                    axis.set_ticklabels(shown)
+
     def _changed(self, name, value):
         self._store(name, value)
         self.draw()
+        self._translate_plots()
         self.figure.canvas.draw_idle()
 
     def set(self, name=None, value=None, **values):
@@ -177,6 +197,7 @@ class Demo(object):
                 widget.set_active(self._options[key].index(new))
                 widget.eventson = True
         self.draw()
+        self._translate_plots()
         self.figure.canvas.draw_idle()
 
     def play(self):

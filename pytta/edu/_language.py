@@ -2,9 +2,11 @@
 """
 Language of the controls of the demonstration windows.
 
-`set_language('pt')` shows the titles, the sliders, the choices and the
-play button of the demonstrations in Brazilian Portuguese. The names of
-the controls in the code, and the values given to `set`, stay in English.
+`set_language('pt')` shows the titles, the sliders, the choices, the play
+button, the axis labels and the legends of the demonstrations in Brazilian
+Portuguese. The names of the controls in the code, and the values given
+to `set`, stay in English, and so do the lines of text that a plot
+computes for its title.
 """
 
 __all__ = ['set_language', 'get_language', 'translate']
@@ -197,7 +199,56 @@ _PT = {
     'major third': 'terça maior',
     'minor third': 'terça menor',
     'fourth': 'quarta',
+    # axis labels and legends
+    'Acoustic impedance [Pa s/m3]': 'Impedância acústica [Pa s/m3]',
+    'Amplitude': 'Amplitude',
+    'Cents from equal temperament': 'Cents em relação ao temperamento igual',
+    'Cone velocity [mm/s] for 1 V': 'Velocidade do cone [mm/s] para 1 V',
+    'Decay [dB]': 'Decaimento [dB]',
+    'Displacement over static displacement':
+        'Deslocamento sobre deslocamento estático',
+    'Excursion [mm]': 'Excursão [mm]',
+    'FFT line': 'Linha da FFT',
+    'Frequency over natural frequency':
+        'Frequência sobre frequência natural',
+    'Level [dB re the tone]': 'Nível [dB re o tom]',
+    'Level [dB]': 'Nível [dB]',
+    'Level at 1 m, 2.83 V [dB]': 'Nível a 1 m, 2,83 V [dB]',
+    'Octave band [Hz]': 'Banda de oitava [Hz]',
+    'One-third octave band [Hz]': 'Banda de terço de oitava [Hz]',
+    'Position [m]': 'Posição [m]',
+    'Pressure at the outlet over the inlet [dB]':
+        'Pressão na saída sobre a entrada [dB]',
+    'Response [dB]': 'Resposta [dB]',
+    'Sensitivity [dB re its highest value]':
+        'Sensibilidade [dB re o valor máximo]',
+    'Sound pressure': 'Pressão sonora',
+    'Time [ms]': 'Tempo [ms]',
+    'Time [s]': 'Tempo [s]',
+    'Transmissibility': 'Transmissibilidade',
+    'Transmission loss [dB]': 'Perda de transmissão [dB]',
+    'imaginary part': 'parte imaginária',
+    'real part': 'parte real',
+    'left': 'esquerda',
+    'right': 'direita',
+    'mass law of the same mass': 'lei da massa para a mesma massa',
+    'samples': 'amostras',
+    'shifted reference curve': 'curva de referência deslocada',
+    'structure alone': 'estrutura sozinha',
+    'target, within 20 %': 'alvo, com 20 % de margem',
+    'tone': 'tom',
+    'wall': 'parede',
+    'what the samples describe': 'o que as amostras descrevem',
+    'with the absorber': 'com o absorvedor',
+    'with the effect': 'com o efeito',
+    '|Ze| [ohm]': '|Ze| [ohm]',
+    'x(k) and h(n - k)': 'x(k) e h(n - k)',
 }
+
+#: Texts of the plots that are the same in every language: names of
+#: people and symbols.
+NEUTRAL = ('Sabine', 'Eyring', 'Arau-Puchades', 'x [m]', 'y [m]',
+           'x(k) h(n - k)', 'y(n)')
 
 _TABLES = {'en': {}, 'pt': _PT}
 

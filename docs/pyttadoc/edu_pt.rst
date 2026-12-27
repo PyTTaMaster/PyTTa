@@ -30,9 +30,9 @@ feito por código, o que serve para notebooks e roteiros:
 
 Os nomes dos controles no código e os valores passados a ``set`` ficam em
 inglês, como no restante do PyTTa. A função ``set_language`` muda só o que
-aparece na janela: o título, os controles, as opções e o botão de tocar.
-Os rótulos dos eixos e os textos calculados dentro dos gráficos continuam
-em inglês.
+aparece na janela: o título, os controles, as opções, o botão de tocar, os
+rótulos dos eixos e as legendas. As linhas de texto que um gráfico calcula
+para o seu título continuam em inglês.
 
 Módulos por disciplina
 ----------------------
