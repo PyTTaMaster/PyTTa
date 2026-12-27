@@ -40,3 +40,9 @@ Auralization
 
 .. automodule:: pytta.edu.auralization
    :members:
+
+Sound insulation
+----------------
+
+.. automodule:: pytta.edu.insulation
+   :members:

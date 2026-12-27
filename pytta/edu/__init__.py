@@ -29,6 +29,9 @@ Available modules:
 
     * pytta.edu.auralization:
         image sources in a rectangular room and convolution, to hear a room;
+
+    * pytta.edu.insulation:
+        predicted sound insulation of single and double walls, with Rw;
 """
 
 from . import signals
@@ -37,5 +40,6 @@ from . import listening
 from . import comparison
 from . import roomdesign
 from . import auralization
+from . import insulation
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation']
