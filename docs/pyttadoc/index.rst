@@ -92,5 +92,6 @@ Modules:
    iso3745
    strength
    frf
+   latency
    edu_pt
    properties

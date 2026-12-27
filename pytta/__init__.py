@@ -156,6 +156,9 @@ Modules:
     * pytta.frf:
         frequency response estimators H1, H2 and Hv with coherence and random error;
 
+    * pytta.latency:
+        latency and clock drift between played and recorded signals;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -220,6 +223,7 @@ from . import edu
 from . import iso3745
 from . import strength
 from . import frf
+from . import latency
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -270,6 +274,7 @@ __all__ = [  # Apps
            'iso3745',
            'strength',
            'frf',
+           'latency',
            'rooms',
 
            # Functions
