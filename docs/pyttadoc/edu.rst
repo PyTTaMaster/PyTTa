@@ -112,3 +112,9 @@ Transducers
 
 .. automodule:: pytta.edu.transducers
    :members:
+
+In a notebook
+-------------
+
+.. automodule:: pytta.edu.notebook
+   :members:
