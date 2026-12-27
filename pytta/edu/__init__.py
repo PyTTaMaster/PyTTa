@@ -1,0 +1,61 @@
+# -*- coding: utf-8 -*-
+"""
+Teaching material: calculations and interactive demonstrations for courses
+of acoustics.
+
+Each module has plain functions, to be used in exercises and reports, and
+windows in which the student changes a number with a slider and sees, and
+often hears, what it does. The windows are built on matplotlib, which
+PyTTa already needs, and every one of them can also be driven from a
+notebook or a script through its methods.
+
+Available modules:
+
+    * pytta.edu.signals:
+        sampling and aliasing, quantization, windows and leakage,
+        convolution step by step;
+
+    * pytta.edu.waves:
+        standing waves, beats, interference, the Doppler effect and room modes;
+
+    * pytta.edu.listening:
+        adaptive threshold measurements, the psychometric function and hearing demonstrations;
+
+    * pytta.edu.comparison:
+        ABX and MUSHRA listening tests, with their statistics;
+
+    * pytta.edu.roomdesign:
+        reverberation time by Sabine, Eyring and Arau-Puchades, with a table of materials;
+
+    * pytta.edu.auralization:
+        image sources in a rectangular room and convolution, to hear a room;
+
+    * pytta.edu.insulation:
+        predicted sound insulation of single and double walls, with Rw;
+
+    * pytta.edu.analogies:
+        electrical, mechanical and acoustic analogies, with a circuit solver;
+
+    * pytta.edu.mufflers:
+        reactive silencers in ducts by transfer matrices;
+
+    * pytta.edu.boxes:
+        a loudspeaker in a sealed or vented box from its Thiele-Small parameters;
+
+    * pytta.edu.arrays:
+        directivity of line arrays, the piston and first-order microphones;
+"""
+
+from . import signals
+from . import waves
+from . import listening
+from . import comparison
+from . import roomdesign
+from . import auralization
+from . import insulation
+from . import analogies
+from . import mufflers
+from . import boxes
+from . import arrays
+
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays']
