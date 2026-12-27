@@ -77,4 +77,5 @@ Modules:
    nbr10151
    occupational
    hearing_protection
+   intermodulation
    properties

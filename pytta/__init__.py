@@ -111,6 +111,9 @@ Modules:
     * pytta.hearing_protection:
         ratings of hearing protectors and the protected level;
 
+    * pytta.intermodulation:
+        intermodulation distortion with two tones (IEC 60268-3);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -160,6 +163,7 @@ from . import noise_criteria
 from . import nbr10151
 from . import occupational
 from . import hearing_protection
+from . import intermodulation
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -195,6 +199,7 @@ __all__ = [  # Apps
            'nbr10151',
            'occupational',
            'hearing_protection',
+           'intermodulation',
            'rooms',
 
            # Functions
