@@ -96,5 +96,6 @@ Modules:
    microphone
    iec61260
    hearing
+   gammatone
    edu_pt
    properties

@@ -168,6 +168,9 @@ Modules:
     * pytta.hearing:
         thresholds of hearing (ISO 389-7) and equal-loudness contours (ISO 226);
 
+    * pytta.gammatone:
+        gammatone filterbank on the ERB-rate scale;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -236,6 +239,7 @@ from . import latency
 from . import microphone
 from . import iec61260
 from . import hearing
+from . import gammatone
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -290,6 +294,7 @@ __all__ = [  # Apps
            'microphone',
            'iec61260',
            'hearing',
+           'gammatone',
            'rooms',
 
            # Functions
