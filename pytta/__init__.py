@@ -153,6 +153,9 @@ Modules:
     * pytta.strength:
         sound strength G of a room (ISO 3382-1);
 
+    * pytta.frf:
+        frequency response estimators H1, H2 and Hv with coherence and random error;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -216,6 +219,7 @@ from . import validation
 from . import edu
 from . import iso3745
 from . import strength
+from . import frf
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -265,6 +269,7 @@ __all__ = [  # Apps
            'edu',
            'iso3745',
            'strength',
+           'frf',
            'rooms',
 
            # Functions

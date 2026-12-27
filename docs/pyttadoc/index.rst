@@ -91,5 +91,6 @@ Modules:
    edu
    iso3745
    strength
+   frf
    edu_pt
    properties
