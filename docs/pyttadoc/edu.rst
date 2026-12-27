@@ -22,3 +22,9 @@ Listening experiments
 
 .. automodule:: pytta.edu.listening
    :members:
+
+Comparison tests
+----------------
+
+.. automodule:: pytta.edu.comparison
+   :members:

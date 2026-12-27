@@ -20,10 +20,14 @@ Available modules:
 
     * pytta.edu.listening:
         adaptive threshold measurements, the psychometric function and hearing demonstrations;
+
+    * pytta.edu.comparison:
+        ABX and MUSHRA listening tests, with their statistics;
 """
 
 from . import signals
 from . import waves
 from . import listening
+from . import comparison
 
-__all__ = ['signals', 'waves', 'listening']
+__all__ = ['signals', 'waves', 'listening', 'comparison']
