@@ -58,3 +58,9 @@ Silencers
 
 .. automodule:: pytta.edu.mufflers
    :members:
+
+Loudspeaker boxes
+-----------------
+
+.. automodule:: pytta.edu.boxes
+   :members:

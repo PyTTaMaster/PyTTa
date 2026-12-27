@@ -38,6 +38,9 @@ Available modules:
 
     * pytta.edu.mufflers:
         reactive silencers in ducts by transfer matrices;
+
+    * pytta.edu.boxes:
+        a loudspeaker in a sealed or vented box from its Thiele-Small parameters;
 """
 
 from . import signals
@@ -49,5 +52,6 @@ from . import auralization
 from . import insulation
 from . import analogies
 from . import mufflers
+from . import boxes
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes']
