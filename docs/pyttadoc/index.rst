@@ -88,4 +88,5 @@ Modules:
    reports
    meter
    validation
+   edu
    properties

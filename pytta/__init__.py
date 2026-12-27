@@ -144,6 +144,9 @@ Modules:
     * pytta.validation:
         room acoustic parameters against decays of known parameters;
 
+    * pytta.edu:
+        teaching material: calculations and interactive demonstrations;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -204,6 +207,7 @@ from . import exchange
 from . import reports
 from . import meter
 from . import validation
+from . import edu
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -250,6 +254,7 @@ __all__ = [  # Apps
            'reports',
            'meter',
            'validation',
+           'edu',
            'rooms',
 
            # Functions
