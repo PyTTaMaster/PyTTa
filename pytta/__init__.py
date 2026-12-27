@@ -99,6 +99,9 @@ Modules:
     * pytta.nbr15575:
         acoustic performance levels of dwellings (ABNT NBR 15575);
 
+    * pytta.noise_criteria:
+        NC, NR and RC ratings of room noise;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -144,6 +147,7 @@ from . import speech
 from . import iso3744
 from . import uncertainty
 from . import nbr15575
+from . import noise_criteria
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -175,6 +179,7 @@ __all__ = [  # Apps
            'iso3744',
            'uncertainty',
            'nbr15575',
+           'noise_criteria',
            'rooms',
 
            # Functions

@@ -73,4 +73,5 @@ Modules:
    iso3744
    uncertainty
    nbr15575
+   noise_criteria
    properties
