@@ -66,4 +66,5 @@ Modules:
    rooms
    interop
    decay
+   nonlinear
    properties

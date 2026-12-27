@@ -78,6 +78,9 @@ Modules:
     * pytta.decay:
         energy decays with several slopes (Xiang et al.);
 
+    * pytta.nonlinear:
+        harmonic responses with the synchronized swept sine;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -116,6 +119,7 @@ from . import rooms
 from . import iso3741
 from . import interop
 from . import decay
+from . import nonlinear
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -140,6 +144,7 @@ __all__ = [  # Apps
            'iso3741',
            'interop',
            'decay',
+           'nonlinear',
            'rooms',
 
            # Functions
