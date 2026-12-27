@@ -253,7 +253,9 @@ def weighted_index(values):
     if values.shape != (16,):
         raise ValueError("The rating takes the 16 one-third octave bands "
                          "from 100 Hz to 3150 Hz.")
-    shift = int(np.floor(np.max(values - _REFERENCE))) + 1
+    # Start with the reference well above the curve and come down to the
+    # first shift whose deviations fit: that is the highest one.
+    shift = int(np.ceil(np.max(values - _REFERENCE))) + 33
     while True:
         deviations = np.maximum(_REFERENCE + shift - values, 0.)
         if np.sum(deviations) <= 32.0 + 1e-9:
