@@ -132,6 +132,9 @@ Modules:
     * pytta.voice:
         voice analysis: pitch, formants, jitter, shimmer and HNR;
 
+    * pytta.exchange:
+        text files of other measurement programs (FRD, ZMA, REW);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -188,6 +191,7 @@ from . import compression
 from . import insitu
 from . import damping
 from . import voice
+from . import exchange
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -230,6 +234,7 @@ __all__ = [  # Apps
            'insitu',
            'damping',
            'voice',
+           'exchange',
            'rooms',
 
            # Functions

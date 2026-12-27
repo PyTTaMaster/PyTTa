@@ -84,4 +84,5 @@ Modules:
    insitu
    damping
    voice
+   exchange
    properties
