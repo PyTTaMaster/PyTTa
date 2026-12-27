@@ -86,4 +86,5 @@ Modules:
    voice
    exchange
    reports
+   meter
    properties

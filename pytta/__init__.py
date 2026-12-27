@@ -138,6 +138,9 @@ Modules:
     * pytta.reports:
         test reports of field sound insulation (ISO 16283-1);
 
+    * pytta.meter:
+        block-based sound level meter and event logger;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -196,6 +199,7 @@ from . import damping
 from . import voice
 from . import exchange
 from . import reports
+from . import meter
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -240,6 +244,7 @@ __all__ = [  # Apps
            'voice',
            'exchange',
            'reports',
+           'meter',
            'rooms',
 
            # Functions
