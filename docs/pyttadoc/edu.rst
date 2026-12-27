@@ -28,3 +28,9 @@ Comparison tests
 
 .. automodule:: pytta.edu.comparison
    :members:
+
+Room design
+-----------
+
+.. automodule:: pytta.edu.roomdesign
+   :members:

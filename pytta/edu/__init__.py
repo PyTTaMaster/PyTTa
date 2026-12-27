@@ -23,11 +23,15 @@ Available modules:
 
     * pytta.edu.comparison:
         ABX and MUSHRA listening tests, with their statistics;
+
+    * pytta.edu.roomdesign:
+        reverberation time by Sabine, Eyring and Arau-Puchades, with a table of materials;
 """
 
 from . import signals
 from . import waves
 from . import listening
 from . import comparison
+from . import roomdesign
 
-__all__ = ['signals', 'waves', 'listening', 'comparison']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign']
