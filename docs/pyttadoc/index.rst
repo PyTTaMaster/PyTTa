@@ -71,4 +71,5 @@ Modules:
    iso9613_2
    speech
    iso3744
+   uncertainty
    properties
