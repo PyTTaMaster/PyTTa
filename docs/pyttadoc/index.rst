@@ -93,5 +93,6 @@ Modules:
    strength
    frf
    latency
+   microphone
    edu_pt
    properties

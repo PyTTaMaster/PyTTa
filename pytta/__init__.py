@@ -159,6 +159,9 @@ Modules:
     * pytta.latency:
         latency and clock drift between played and recorded signals;
 
+    * pytta.microphone:
+        frequency response correction of a measurement microphone;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -224,6 +227,7 @@ from . import iso3745
 from . import strength
 from . import frf
 from . import latency
+from . import microphone
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -275,6 +279,7 @@ __all__ = [  # Apps
            'strength',
            'frf',
            'latency',
+           'microphone',
            'rooms',
 
            # Functions
