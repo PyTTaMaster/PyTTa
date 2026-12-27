@@ -122,6 +122,18 @@ _PT = {
     'Box': 'Caixa',
     'vented': 'dutada',
     'sealed': 'selada',
+    # transducers
+    'Muffler as an acoustic circuit': 'Muffler como circuito acústico',
+    'Chamber volume [l]': 'Volume da câmara [l]',
+    'Tube length [mm]': 'Comprimento dos tubos [mm]',
+    'Tube radius [mm]': 'Raio dos tubos [mm]',
+    'Response of microphone capsules': 'Resposta de cápsulas de microfone',
+    'Diaphragm resonance [Hz]': 'Ressonância do diafragma [Hz]',
+    'Quality factor of the diaphragm': 'Fator de qualidade do diafragma',
+    'Capsule': 'Cápsula',
+    'condenser': 'capacitivo',
+    'dynamic': 'dinâmico',
+    'pressure gradient': 'gradiente de pressão',
     # mufflers
     'Reactive silencers': 'Silenciadores reativos',
     'Chamber or tube length [mm]': 'Comprimento da câmara ou do tubo [mm]',

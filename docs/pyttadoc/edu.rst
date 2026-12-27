@@ -106,3 +106,9 @@ Menu
 
 .. automodule:: pytta.edu.menu
    :members:
+
+Transducers
+-----------
+
+.. automodule:: pytta.edu.transducers
+   :members:

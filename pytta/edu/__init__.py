@@ -66,6 +66,9 @@ The controls of the windows can be shown in Brazilian Portuguese:
 
     * pytta.edu.menu:
         the menu of the demonstrations, also as python -m pytta.edu;
+
+    * pytta.edu.transducers:
+        the muffler circuit and the microphone capsules as lumped circuits;
 """
 
 from ._language import set_language, get_language
@@ -86,5 +89,6 @@ from . import tuning
 from . import steps
 from . import check
 from . import menu
+from . import transducers
 
-__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check', 'menu']
+__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check', 'menu', 'transducers']

@@ -35,7 +35,8 @@ SUBJECTS = (('Signals', ('signals',)),
             ('Psychoacoustics', ('listening',)),
             ('Room acoustics', ('roomdesign', 'auralization')),
             ('Noise control', ('insulation', 'mufflers', 'vibration')),
-            ('Electroacoustics', ('analogies', 'boxes', 'arrays')),
+            ('Electroacoustics', ('analogies', 'transducers', 'boxes',
+                                  'arrays')),
             ('Audio and music', ('synthesis', 'tuning')))
 
 _SUBJECTS_PT = {'Signals': 'Sinais', 'Waves': 'Ondas',
