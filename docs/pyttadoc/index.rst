@@ -83,4 +83,5 @@ Modules:
    compression
    insitu
    damping
+   voice
    properties

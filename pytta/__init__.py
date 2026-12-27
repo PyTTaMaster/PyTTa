@@ -129,6 +129,9 @@ Modules:
     * pytta.damping:
         loss factor of a mode by bandwidth, decay and circle fit;
 
+    * pytta.voice:
+        voice analysis: pitch, formants, jitter, shimmer and HNR;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -184,6 +187,7 @@ from . import excitation
 from . import compression
 from . import insitu
 from . import damping
+from . import voice
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -225,6 +229,7 @@ __all__ = [  # Apps
            'compression',
            'insitu',
            'damping',
+           'voice',
            'rooms',
 
            # Functions
