@@ -60,6 +60,9 @@ Available modules:
 The controls of the windows can be shown in Brazilian Portuguese:
 
     >>> pytta.edu.set_language('pt')
+
+    * pytta.edu.check:
+        automatic checking of the answers of a laboratory script;
 """
 
 from ._language import set_language, get_language
@@ -78,5 +81,6 @@ from . import vibration
 from . import synthesis
 from . import tuning
 from . import steps
+from . import check
 
-__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps']
+__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check']

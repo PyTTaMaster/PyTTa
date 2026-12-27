@@ -94,3 +94,9 @@ Step by step
 
 .. automodule:: pytta.edu.steps
    :members:
+
+Answer checking
+---------------
+
+.. automodule:: pytta.edu.check
+   :members:

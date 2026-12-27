@@ -112,6 +112,27 @@ mão:
     passos.values['NEN']                # o valor de um passo, pelo nome
     pytta.edu.steps.StepsViewer(passos) # janela que mostra um passo por vez
 
+Roteiros de laboratório
+-----------------------
+
+A pasta ``examples/edu`` tem cinco notebooks, um por disciplina, com
+explicação, demonstrações e exercícios de resposta conferida:
+
+* ``01_sinais.ipynb``: amostragem, quantização e janelas;
+* ``02_salas.ipynb``: tempo de reverberação e auralização;
+* ``03_eletroacustica.ipynb``: analogias eletroacústicas, o alto-falante
+  como circuito e a caixa selada;
+* ``04_controle_de_ruido.ipynb``: lei da massa, parede dupla, câmara de
+  expansão e isolamento de vibrações;
+* ``05_psicoacustica.ipynb``: escada adaptativa, função psicométrica e
+  teste ABX.
+
+Em cada exercício o estudante troca ``...`` pelo seu cálculo e a função
+``pytta.edu.check.check`` diz se a resposta está certa, alta ou baixa, com
+uma dica e sem mostrar o valor esperado. Ao final, ``summary()`` conta os
+acertos. Os roteiros rodam sem placa de som: onde há medição ou ouvinte,
+usam sinais sintéticos e um ouvinte simulado.
+
 Observações
 -----------
 
