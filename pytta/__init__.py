@@ -90,6 +90,9 @@ Modules:
     * pytta.speech:
         speech intelligibility index and STOI;
 
+    * pytta.iso3744:
+        sound power level over a reflecting plane (ISO 3744);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -132,6 +135,7 @@ from . import nonlinear
 from . import iso16283
 from . import iso9613_2
 from . import speech
+from . import iso3744
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -160,6 +164,7 @@ __all__ = [  # Apps
            'iso16283',
            'iso9613_2',
            'speech',
+           'iso3744',
            'rooms',
 
            # Functions

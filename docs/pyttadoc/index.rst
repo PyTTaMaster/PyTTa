@@ -70,4 +70,5 @@ Modules:
    iso16283
    iso9613_2
    speech
+   iso3744
    properties
