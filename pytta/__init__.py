@@ -200,6 +200,7 @@ from .classes import SignalObj, ImpulsiveResponse,\
     Streaming, Monitor,\
     OctFilter, weighting,\
     Analysis, RoomAnalysis
+from .classes import set_precision, get_precision
 
 from . import _h5utils
 from . import _plot
@@ -332,6 +333,10 @@ __all__ = [  # Apps
            'OctFilter',
            'Monitor',
            'Streaming',
+
+           # Functions
+           'set_precision',
+           'get_precision',
 
            # Objects
            'default']
