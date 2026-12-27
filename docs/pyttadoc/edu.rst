@@ -34,3 +34,9 @@ Room design
 
 .. automodule:: pytta.edu.roomdesign
    :members:
+
+Auralization
+------------
+
+.. automodule:: pytta.edu.auralization
+   :members:
