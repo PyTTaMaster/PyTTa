@@ -11,6 +11,8 @@ can be driven from a notebook or a script, and tested without a display.
 
 import numpy as np
 
+from ._language import translate
+
 
 class Demo(object):
     """
@@ -60,7 +62,8 @@ class Demo(object):
 
         self.figure = plt.figure(figsize=self.figureSize)
         if self.figure.canvas.manager is not None:
-            self.figure.canvas.manager.set_window_title(self.title)
+            self.figure.canvas.manager.set_window_title(
+                translate(self.title))
         numSliders = max(len(self.sliders), 1)
         hasSide = bool(self.choices) or self._has_sound()
         outer = self.figure.add_gridspec(
@@ -69,7 +72,7 @@ class Demo(object):
             width_ratios=(1, 0.2) if hasSide else (1,),
             left=0.08, right=0.97, top=0.93, bottom=0.04, hspace=0.22,
             wspace=0.08)
-        self.figure.suptitle(self.title, fontsize=11)
+        self.figure.suptitle(translate(self.title), fontsize=11)
         self.build(outer[0, 0])
 
         self._sliderWidgets, self._choiceWidgets = {}, {}
@@ -80,7 +83,7 @@ class Demo(object):
             for row, (name, label, low, high, _, step) in enumerate(
                     self.sliders):
                 axes = self.figure.add_subplot(rows[row, 1])
-                slider = Slider(axes, label, low, high,
+                slider = Slider(axes, translate(label), low, high,
                                 valinit=self.values[name], valstep=step)
                 slider.on_changed(lambda value, name=name:
                                   self._changed(name, value))
@@ -94,16 +97,21 @@ class Demo(object):
                 + ([1] if self._has_sound() else []))
             for row, (name, label, options) in enumerate(self.choices):
                 axes = self.figure.add_subplot(side[row])
-                axes.set_title(label, fontsize=9)
-                radio = RadioButtons(axes, options,
+                axes.set_title(translate(label), fontsize=9)
+                # The buttons show the options in the language set, and
+                # give back the option itself.
+                shown = [translate(option) for option in options]
+                radio = RadioButtons(axes, shown,
                                      active=options.index(
                                          self.values[name]))
-                radio.on_clicked(lambda value, name=name:
-                                 self._changed(name, value))
+                radio.on_clicked(
+                    lambda value, name=name, shown=shown, options=options:
+                    self._changed(name, options[shown.index(value)]))
                 self._choiceWidgets[name] = radio
             if self._has_sound():
                 self._playButton = Button(
-                    self.figure.add_subplot(side[count - 1]), 'Play')
+                    self.figure.add_subplot(side[count - 1]),
+                    translate('Play'))
                 self._playButton.on_clicked(lambda event: self.play())
         self.draw()
         if show:

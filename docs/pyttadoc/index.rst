@@ -89,4 +89,5 @@ Modules:
    meter
    validation
    edu
+   edu_pt
    properties

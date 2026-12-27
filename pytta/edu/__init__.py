@@ -56,8 +56,13 @@ Available modules:
 
     * pytta.edu.steps:
         calculations of the standards shown step by step;
+
+The controls of the windows can be shown in Brazilian Portuguese:
+
+    >>> pytta.edu.set_language('pt')
 """
 
+from ._language import set_language, get_language
 from . import signals
 from . import waves
 from . import listening
@@ -74,4 +79,4 @@ from . import synthesis
 from . import tuning
 from . import steps
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps']
+__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps']
