@@ -87,6 +87,9 @@ Modules:
     * pytta.iso9613_2:
         attenuation of sound outdoors (ISO 9613-2);
 
+    * pytta.speech:
+        speech intelligibility index and STOI;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -128,6 +131,7 @@ from . import decay
 from . import nonlinear
 from . import iso16283
 from . import iso9613_2
+from . import speech
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -155,6 +159,7 @@ __all__ = [  # Apps
            'nonlinear',
            'iso16283',
            'iso9613_2',
+           'speech',
            'rooms',
 
            # Functions
