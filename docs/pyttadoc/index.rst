@@ -90,5 +90,6 @@ Modules:
    validation
    edu
    iso3745
+   strength
    edu_pt
    properties
