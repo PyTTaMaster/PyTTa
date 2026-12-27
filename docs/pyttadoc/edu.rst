@@ -52,3 +52,9 @@ Electroacoustic analogies
 
 .. automodule:: pytta.edu.analogies
    :members:
+
+Silencers
+---------
+
+.. automodule:: pytta.edu.mufflers
+   :members:

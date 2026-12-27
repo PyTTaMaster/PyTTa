@@ -35,6 +35,9 @@ Available modules:
 
     * pytta.edu.analogies:
         electrical, mechanical and acoustic analogies, with a circuit solver;
+
+    * pytta.edu.mufflers:
+        reactive silencers in ducts by transfer matrices;
 """
 
 from . import signals
@@ -45,5 +48,6 @@ from . import roomdesign
 from . import auralization
 from . import insulation
 from . import analogies
+from . import mufflers
 
-__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies']
+__all__ = ['signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers']
