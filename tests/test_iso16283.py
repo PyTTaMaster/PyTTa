@@ -63,5 +63,30 @@ class TestISO16283(unittest.TestCase):
             iso16283.standardized_impact_level(60, 1.0), 56.9897, atol=1e-4)
 
 
+    def test_facade_quantities(self):
+        # ISO/DIS 16283-3. Outdoors 85 dB at 2 m and 50 dB indoors:
+        # D2m = 35 dB, and with T = 1 s, D2m,nT = 38,01 dB. In a room of
+        # 50 m3 with T = 0,8 s, A = 10 m2, so D2m,n = D2m. With 88 dB on
+        # the surface of a window of 2,5 m2: R'45 = 88 - 50 +
+        # 10 lg(0,25) - 1,5 = 30,48 dB with a loudspeaker, and 1,5 dB
+        # less with road traffic.
+        np.testing.assert_allclose(
+            iso16283.facade_level_difference(85., 50.), 35.)
+        np.testing.assert_allclose(
+            iso16283.facade_level_difference(85., 50., T=1.), 38.0103,
+            atol=1e-4)
+        np.testing.assert_allclose(
+            iso16283.facade_normalized_level_difference(85., 50., 50., 0.8),
+            35.)
+        loudspeaker = iso16283.facade_reduction_index(88., 50., 2.5, 50.,
+                                                      0.8)
+        np.testing.assert_allclose(loudspeaker, 30.4794, atol=1e-4)
+        np.testing.assert_allclose(
+            iso16283.facade_reduction_index(88., 50., 2.5, 50., 0.8,
+                                            'traffic'), loudspeaker - 1.5)
+        with self.assertRaises(ValueError):
+            iso16283.facade_reduction_index(88., 50., 2.5, 50., 0.8, 'rail')
+
+
 if __name__ == '__main__':
     unittest.main()
