@@ -108,6 +108,9 @@ Modules:
     * pytta.occupational:
         occupational exposure to noise (NR 15 and NHO 01);
 
+    * pytta.hearing_protection:
+        ratings of hearing protectors and the protected level;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -156,6 +159,7 @@ from . import nbr15575
 from . import noise_criteria
 from . import nbr10151
 from . import occupational
+from . import hearing_protection
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -190,6 +194,7 @@ __all__ = [  # Apps
            'noise_criteria',
            'nbr10151',
            'occupational',
+           'hearing_protection',
            'rooms',
 
            # Functions

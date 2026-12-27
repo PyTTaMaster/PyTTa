@@ -76,4 +76,5 @@ Modules:
    noise_criteria
    nbr10151
    occupational
+   hearing_protection
    properties
