@@ -72,6 +72,8 @@ TOOLS = (
      'A day at a monitoring station: period levels, L den, statistical levels and events'),
     ('Simulation', 'Waves (FDTD)', 'pytta.fdtd', 'FDTDPanel',
      'A pulse in a room by finite differences: reflection, diffraction, modes'),
+    ('Simulation', 'Multilayer wall', 'pytta.multilayer', 'WallPanel',
+     'Sound reduction index of a wall of plates, air gaps and porous fills'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

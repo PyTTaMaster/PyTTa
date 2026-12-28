@@ -120,5 +120,6 @@ Modules:
    monitoring
    session
    fdtd
+   multilayer
    edu_pt
    properties

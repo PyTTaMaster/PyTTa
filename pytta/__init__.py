@@ -231,6 +231,9 @@ Modules:
     * pytta.fdtd:
         sound waves in two dimensions by finite differences in the time domain;
 
+    * pytta.multilayer:
+        sound insulation of layered walls by transfer matrices;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -321,6 +324,7 @@ from . import porousfit
 from . import monitoring
 from . import session
 from . import fdtd
+from . import multilayer
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -396,6 +400,7 @@ __all__ = [  # Apps
            'monitoring',
            'session',
            'fdtd',
+           'multilayer',
            'rooms',
 
            # Functions

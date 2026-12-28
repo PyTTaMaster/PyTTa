@@ -90,6 +90,10 @@ Tools of the menu
    :width: 620
    :alt: fdtd_FDTDPanel
 
+.. image:: _static/screens/multilayer_WallPanel.png
+   :width: 620
+   :alt: multilayer_WallPanel
+
 Voice editor
 ------------
 
