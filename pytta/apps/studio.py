@@ -50,6 +50,8 @@ TOOLS = (
      'Order tracking, Campbell diagram and envelope analysis of a bearing'),
     ('Measurement', 'Real-time analyzer', 'pytta.apps.analyzer', 'Analyzer',
      'Spectrum, one-third octaves, spectrogram and level of the sound card input, live'),
+    ('Measurement', 'Session', 'pytta.session', 'SessionPanel',
+     'The positions and results of a measurement session, seen from above'),
     ('Hearing', 'Audiometry', 'pytta.audiometry', 'AudiometryPanel',
      'The ascending method of ISO 8253-1 with a simulated listener, and the audiogram'),
     ('Hearing', 'Speech in noise', 'pytta.speechtest', 'SpeechTestPanel',

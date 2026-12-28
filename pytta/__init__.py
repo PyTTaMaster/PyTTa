@@ -225,6 +225,9 @@ Modules:
     * pytta.monitoring:
         long-term noise monitoring: L_den, statistical levels and events;
 
+    * pytta.session:
+        measurement session as a project folder, and batch analysis of audio files;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -313,6 +316,7 @@ from . import diffusion
 from . import mpp
 from . import porousfit
 from . import monitoring
+from . import session
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -386,6 +390,7 @@ __all__ = [  # Apps
            'mpp',
            'porousfit',
            'monitoring',
+           'session',
            'rooms',
 
            # Functions

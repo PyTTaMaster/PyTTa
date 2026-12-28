@@ -117,5 +117,6 @@ Modules:
    mpp
    porousfit
    monitoring
+   session
    edu_pt
    properties
