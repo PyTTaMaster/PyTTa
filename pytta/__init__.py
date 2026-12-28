@@ -246,6 +246,9 @@ Modules:
     * pytta.elements:
         library of finite elements: triangles, quadrilaterals, tetrahedra, hexahedra and prisms, linear and quadratic;
 
+    * pytta.meshing:
+        free mesh generator for any plan, and reading and writing of mesh files;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -341,6 +344,7 @@ from . import sea
 from . import noisemap
 from . import fem2d
 from . import elements
+from . import meshing
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -421,6 +425,7 @@ __all__ = [  # Apps
            'noisemap',
            'fem2d',
            'elements',
+           'meshing',
            'rooms',
 
            # Functions

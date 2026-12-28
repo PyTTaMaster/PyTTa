@@ -114,6 +114,10 @@ Tools of the menu
    :width: 620
    :alt: elements_SolidElementsPanel
 
+.. image:: _static/screens/meshing_MeshPanel.png
+   :width: 620
+   :alt: meshing_MeshPanel
+
 Voice editor
 ------------
 

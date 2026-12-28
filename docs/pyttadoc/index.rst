@@ -125,5 +125,6 @@ Modules:
    noisemap
    fem2d
    elements
+   meshing
    edu_pt
    properties

@@ -84,6 +84,8 @@ TOOLS = (
      'Triangles and quadrilaterals, linear and quadratic, compared on the modes of a room'),
     ('Simulation', 'Element types 3D', 'pytta.elements', 'SolidElementsPanel',
      'Tetrahedra, hexahedra and prisms compared on the modes of a room'),
+    ('Simulation', 'Mesh a room', 'pytta.meshing', 'MeshPanel',
+     'Draw the plan of a room with the mouse, mesh it and see its modes'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
