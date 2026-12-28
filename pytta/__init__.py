@@ -177,6 +177,9 @@ Modules:
     * pytta.headphones:
         calibration and equalization of headphones;
 
+    * pytta.transforms:
+        Walsh-Hadamard, cepstrum, Hilbert and wavelet transforms;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -249,6 +252,7 @@ from . import hearing
 from . import gammatone
 from . import masking
 from . import headphones
+from . import transforms
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -306,6 +310,7 @@ __all__ = [  # Apps
            'gammatone',
            'masking',
            'headphones',
+           'transforms',
            'rooms',
 
            # Functions

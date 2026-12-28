@@ -100,5 +100,6 @@ Modules:
    gammatone
    masking
    headphones
+   transforms
    edu_pt
    properties

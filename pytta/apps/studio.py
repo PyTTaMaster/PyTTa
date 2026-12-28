@@ -34,6 +34,8 @@ __all__ = ['TOOLS', 'catalogue', 'open_tool', 'Studio', 'main']
 
 #: (subject, name shown, module, class, one line about it).
 TOOLS = (
+    ('Processing', 'Transforms', 'pytta.transforms', 'TransformsPanel',
+     'Walsh-Hadamard, cepstrum, Hilbert envelope and wavelets on test signals'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
