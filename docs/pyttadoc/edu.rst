@@ -124,3 +124,13 @@ For the teacher
 
 .. automodule:: pytta.edu.labs
    :members:
+
+Laboratory scripts
+------------------
+
+``examples/edu`` has five laboratory scripts as notebooks, in Portuguese,
+and ``examples/edu/en`` has the same five in English: signals, rooms,
+electroacoustics, noise control and psychoacoustics. Each has six or
+seven exercises that the student fills in and ``pytta.edu.check`` marks
+at once. ``pytta.edu.labs`` writes their answer keys and marks the
+notebooks handed in.

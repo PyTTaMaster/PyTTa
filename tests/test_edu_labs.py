@@ -104,5 +104,29 @@ class TestLabs(unittest.TestCase):
                                               quiet=True), name)
 
 
+    def test_english_scripts_ask_the_same_as_the_portuguese_ones(self):
+        # One English script for each Portuguese one, with the same
+        # exercises in the same order: equal expected values and
+        # tolerances, and none right while the answers are blank.
+        from pytta.edu import labs
+        english = sorted(glob.glob(os.path.join(os.path.dirname(LABS[0]),
+                                                'en', '*.ipynb')))
+        self.assertEqual(len(english), len(LABS))
+        for here, there in zip(LABS, english):
+            ours = list(labs.run(here)['answers'].values())
+            theirs = labs.run(there)
+            self.assertEqual(theirs['errors'], [], there)
+            theirs = list(theirs['answers'].values())
+            self.assertEqual(len(ours), len(theirs), there)
+            for one, other in zip(ours, theirs):
+                self.assertEqual(other['name'],
+                                 one['name'].replace('Exercício',
+                                                     'Exercise'))
+                np.testing.assert_allclose(other['expected'],
+                                           one['expected'])
+                self.assertEqual(other['tolerance'], one['tolerance'])
+                self.assertFalse(other['correct'])
+
+
 if __name__ == '__main__':
     unittest.main()
