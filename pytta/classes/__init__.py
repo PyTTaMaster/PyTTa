@@ -37,6 +37,7 @@ For further information, see the specific class documentation.
 
 
 from .signal import SignalObj, ImpulsiveResponse
+from .signal import set_precision, get_precision
 #from .signal import plot_SignalObjs
 from .measurement import Measurement, RecMeasure, PlayRecMeasure, FRFMeasure
 from .streaming import Streaming, Monitor
