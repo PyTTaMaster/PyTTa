@@ -84,6 +84,7 @@ Modules:
    insitu
    damping
    voice
+   studio
    exchange
    reports
    meter
