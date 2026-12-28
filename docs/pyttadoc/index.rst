@@ -102,5 +102,6 @@ Modules:
    headphones
    transforms
    adaptive
+   localization
    edu_pt
    properties

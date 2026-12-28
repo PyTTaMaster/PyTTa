@@ -183,6 +183,9 @@ Modules:
     * pytta.adaptive:
         adaptive filters (LMS, NLMS, RLS) and active noise control by filtered-x LMS;
 
+    * pytta.localization:
+        source localization with microphone arrays (GCC-PHAT, delay-and-sum);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -257,6 +260,7 @@ from . import masking
 from . import headphones
 from . import transforms
 from . import adaptive
+from . import localization
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -316,6 +320,7 @@ __all__ = [  # Apps
            'headphones',
            'transforms',
            'adaptive',
+           'localization',
            'rooms',
 
            # Functions
