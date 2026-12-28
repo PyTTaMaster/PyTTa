@@ -84,6 +84,7 @@ Modules:
    insitu
    damping
    voice
+   gallery
    studio
    analyzer
    exchange
