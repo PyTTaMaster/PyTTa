@@ -18,6 +18,54 @@ from pytta import _plot as plot
 import copy as cp
 
 # filterwarnings("default", category=DeprecationWarning)
+# Precision in which SignalObj stores its samples and its spectrum.
+_PRECISION = {'real': 'float32', 'complex': 'complex64'}
+
+
+def set_precision(precision='single'):
+    """
+    Choose the precision in which every `SignalObj` stores its samples.
+
+    PyTTa stores signals in single precision, 32-bit floating point,
+    which halves the memory and is what sound cards deliver. Its about 7
+    significant digits put a floor near -150 dB under the largest sample
+    of a signal, which is far below any measurement, and yet can show in
+    computation: the late part of a synthetic decay, a long sum, a
+    spectrum divided by a very small one. Double precision, with about
+    16 digits, removes that floor at twice the memory.
+
+    The choice applies to the objects created, and to the signals
+    assigned, after the call. It is one setting for the whole session.
+
+    Parameters (default), (type):
+    ------------------------------
+
+        * precision ('single'), (str):
+            'single' for float32 and complex64, as PyTTa has always
+            done, or 'double' for float64 and complex128.
+
+    Return (type):
+    --------------
+
+        * previous (str):
+            the precision that was set before, to put it back.
+    """
+    previous = get_precision()
+    if precision == 'single':
+        _PRECISION.update(real='float32', complex='complex64')
+    elif precision == 'double':
+        _PRECISION.update(real='float64', complex='complex128')
+    else:
+        raise ValueError("'precision' is 'single' or 'double'.")
+    return previous
+
+
+def get_precision():
+    """The precision in which `SignalObj` stores its samples, 'single'
+    or 'double'. See `set_precision`."""
+    return 'single' if _PRECISION['real'] == 'float32' else 'double'
+
+
 class SignalObj(_base.PyTTaObj):
     """
     Signal object class.
@@ -156,9 +204,9 @@ class SignalObj(_base.PyTTaObj):
                  **kwargs):
         # Check if input is a complex array
         if True in np.iscomplex(signalArray):
-            dtype = 'complex64'
+            dtype = _PRECISION['complex']
         else:
-            dtype = 'float32'
+            dtype = _PRECISION['real']
         # Converting signalArray from list to np.array
         if isinstance(signalArray, list):
             signalArray = np.array(signalArray, dtype=dtype, ndmin=2).T
@@ -249,10 +297,11 @@ class SignalObj(_base.PyTTaObj):
     def timeSignal(self, newSignal):
         if isinstance(newSignal, np.ndarray):
             if self.size_check(newSignal) == 1:
-                newSignal = np.array(newSignal, ndmin=2, dtype='float32')
+                newSignal = np.array(newSignal, ndmin=2,
+                                     dtype=_PRECISION['real'])
             if newSignal.shape[1] > newSignal.shape[0]:
                 newSignal = newSignal.T
-            self._timeSignal = np.array(newSignal, dtype='float32')
+            self._timeSignal = np.array(newSignal, dtype=_PRECISION['real'])
             self._numSamples = len(self._timeSignal)  # [-] number of samples
             self._fftDegree = np.log2(self._numSamples)  # [-] size parameter
             self._timeLength = self.numSamples/self.samplingRate  # [s]
@@ -298,7 +347,8 @@ class SignalObj(_base.PyTTaObj):
                 # self._numSamples = halfSpectraNumSamples*2-1  # ODD
                 self._numSamples = (halfSpectraNumSamples-1)*2  # EVEN
             
-            self._freqSignal = np.array(newSignal, dtype='complex64')                                   
+            self._freqSignal = np.array(newSignal,
+                                        dtype=_PRECISION['complex'])                                   
             self._fftDegree = np.log2(self.numSamples)  # [-] size parameter
             self._timeLength = self.numSamples/self.samplingRate
             self._freqVector = np.fft.rfftfreq(n=self.numSamples,
@@ -1159,7 +1209,7 @@ class SignalObj(_base.PyTTaObj):
         self._timeSignal = \
             np.array(np.fft.irfft(adjustedFreqSignal,
                                   n=self.numSamples, axis=0, norm=None),
-                    dtype='float32')
+                    dtype=_PRECISION['real'])
         # time vector (x axis)
         self._timeVector = np.linspace(0,
                                        self.timeLength
