@@ -107,5 +107,6 @@ Modules:
    machinery
    features
    crossover
+   audiometry
    edu_pt
    properties

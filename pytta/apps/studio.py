@@ -48,6 +48,8 @@ TOOLS = (
      'Natural frequencies, damping and mode shapes of a beam from its FRFs'),
     ('Measurement', 'Rotating machinery', 'pytta.machinery', 'MachineryPanel',
      'Order tracking, Campbell diagram and envelope analysis of a bearing'),
+    ('Hearing', 'Audiometry', 'pytta.audiometry', 'AudiometryPanel',
+     'The ascending method of ISO 8253-1 with a simulated listener, and the audiogram'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
