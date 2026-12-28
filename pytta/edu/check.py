@@ -29,8 +29,8 @@ from ._language import get_language
 
 __all__ = ['check', 'summary', 'reset', 'history']
 
-#: Every check of the session: dicts with 'name', 'correct' and
-#: 'expected'.
+#: Every check of the session: dicts with 'name', 'correct', 'expected',
+#: 'answer' and 'tolerance'.
 history = []
 
 _TEXT = {
@@ -115,7 +115,8 @@ def check(name, answer, expected, tolerance=0.02, unit='', hint='',
         if not correct and hint:
             message += text['hint'] % hint
     history.append({'name': name, 'correct': correct,
-                    'expected': expected})
+                    'expected': expected, 'answer': answer,
+                    'tolerance': tolerance})
     if not quiet:
         print(message)
     return correct

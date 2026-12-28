@@ -118,3 +118,9 @@ In a notebook
 
 .. automodule:: pytta.edu.notebook
    :members:
+
+For the teacher
+---------------
+
+.. automodule:: pytta.edu.labs
+   :members:

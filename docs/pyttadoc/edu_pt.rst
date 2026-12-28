@@ -147,3 +147,16 @@ pesquisa pede fones calibrados, sala silenciosa e um protocolo próprio, e
 uma previsão de projeto pede os dados do produto que será instalado. Cada
 módulo diz, na sua documentação em inglês, de onde vieram as fórmulas e o
 que o modelo deixa de fora.
+
+Para quem dá a aula
+-------------------
+
+``pytta.edu.labs`` gera o gabarito de um roteiro e corrige os notebooks
+entregues pela turma, comparando as respostas com os valores do roteiro
+do professor (alterar o valor esperado na célula não torna a resposta
+certa)::
+
+    python -m pytta.edu.labs solve 02_salas.ipynb gabarito.ipynb
+    python -m pytta.edu.labs grade 02_salas.ipynb pasta_da_turma notas.csv
+
+Corrigir um notebook executa o código que o aluno escreveu.
