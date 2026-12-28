@@ -85,6 +85,7 @@ Modules:
    damping
    voice
    studio
+   analyzer
    exchange
    reports
    meter
