@@ -180,6 +180,9 @@ Modules:
     * pytta.transforms:
         Walsh-Hadamard, cepstrum, Hilbert and wavelet transforms;
 
+    * pytta.adaptive:
+        adaptive filters (LMS, NLMS, RLS) and active noise control by filtered-x LMS;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -253,6 +256,7 @@ from . import gammatone
 from . import masking
 from . import headphones
 from . import transforms
+from . import adaptive
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -311,6 +315,7 @@ __all__ = [  # Apps
            'masking',
            'headphones',
            'transforms',
+           'adaptive',
            'rooms',
 
            # Functions

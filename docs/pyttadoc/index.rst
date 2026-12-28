@@ -101,5 +101,6 @@ Modules:
    masking
    headphones
    transforms
+   adaptive
    edu_pt
    properties

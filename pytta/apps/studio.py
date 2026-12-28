@@ -36,6 +36,8 @@ __all__ = ['TOOLS', 'catalogue', 'open_tool', 'Studio', 'main']
 TOOLS = (
     ('Processing', 'Transforms', 'pytta.transforms', 'TransformsPanel',
      'Walsh-Hadamard, cepstrum, Hilbert envelope and wavelets on test signals'),
+    ('Processing', 'Adaptive filters', 'pytta.adaptive', 'AdaptivePanel',
+     'An adaptive filter learning an unknown system: LMS, NLMS and RLS'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
