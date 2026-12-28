@@ -210,6 +210,12 @@ Modules:
     * pytta.binaural:
         binaural cues (ITD, ILD), spherical head model and rendering for headphones;
 
+    * pytta.stage:
+        stage support ST early and late (ISO 3382-1, Annex C);
+
+    * pytta.diffusion:
+        diffusion coefficient of surfaces and a model of Schroeder diffusers;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -293,6 +299,8 @@ from . import audiometry
 from . import speechtest
 from . import psychophysics
 from . import binaural
+from . import stage
+from . import diffusion
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -361,6 +369,8 @@ __all__ = [  # Apps
            'speechtest',
            'psychophysics',
            'binaural',
+           'stage',
+           'diffusion',
            'rooms',
 
            # Functions

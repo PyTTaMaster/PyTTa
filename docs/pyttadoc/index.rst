@@ -111,5 +111,7 @@ Modules:
    speechtest
    psychophysics
    binaural
+   stage
+   diffusion
    edu_pt
    properties

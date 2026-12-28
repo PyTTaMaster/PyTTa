@@ -56,6 +56,10 @@ TOOLS = (
      'Staircases, stochastic approximation and Bayesian procedures, compared on a simulated listener'),
     ('Hearing', 'Binaural cues', 'pytta.binaural', 'BinauralPanel',
      'Time and level differences between the ears for a source around a spherical head'),
+    ('Rooms', 'Stage support', 'pytta.stage', 'StagePanel',
+     'Early and late support on a stage, with a shell and the reverberation of the hall'),
+    ('Rooms', 'Diffuser', 'pytta.diffusion', 'DiffuserPanel',
+     'Polar response and diffusion coefficient of a quadratic residue diffuser'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
