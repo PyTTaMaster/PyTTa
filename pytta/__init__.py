@@ -207,6 +207,9 @@ Modules:
     * pytta.psychophysics:
         adaptive procedures for thresholds (staircases, stochastic approximation, Bayesian);
 
+    * pytta.binaural:
+        binaural cues (ITD, ILD), spherical head model and rendering for headphones;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -289,6 +292,7 @@ from . import crossover
 from . import audiometry
 from . import speechtest
 from . import psychophysics
+from . import binaural
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -356,6 +360,7 @@ __all__ = [  # Apps
            'audiometry',
            'speechtest',
            'psychophysics',
+           'binaural',
            'rooms',
 
            # Functions

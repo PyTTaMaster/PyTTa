@@ -110,5 +110,6 @@ Modules:
    audiometry
    speechtest
    psychophysics
+   binaural
    edu_pt
    properties

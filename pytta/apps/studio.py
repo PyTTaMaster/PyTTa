@@ -54,6 +54,8 @@ TOOLS = (
      'The adaptive procedure for the speech reception threshold, with a simulated listener'),
     ('Hearing', 'Adaptive procedures', 'pytta.psychophysics', 'ProcedurePanel',
      'Staircases, stochastic approximation and Bayesian procedures, compared on a simulated listener'),
+    ('Hearing', 'Binaural cues', 'pytta.binaural', 'BinauralPanel',
+     'Time and level differences between the ears for a source around a spherical head'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
