@@ -122,5 +122,6 @@ Modules:
    fdtd
    multilayer
    sea
+   noisemap
    edu_pt
    properties

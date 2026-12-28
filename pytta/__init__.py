@@ -237,6 +237,9 @@ Modules:
     * pytta.sea:
         statistical energy analysis: power balance between subsystems;
 
+    * pytta.noisemap:
+        noise maps from point sources with the attenuations of ISO 9613-2;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -329,6 +332,7 @@ from . import session
 from . import fdtd
 from . import multilayer
 from . import sea
+from . import noisemap
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -406,6 +410,7 @@ __all__ = [  # Apps
            'fdtd',
            'multilayer',
            'sea',
+           'noisemap',
            'rooms',
 
            # Functions

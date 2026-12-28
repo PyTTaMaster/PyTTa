@@ -76,6 +76,8 @@ TOOLS = (
      'Sound reduction index of a wall of plates, air gaps and porous fills'),
     ('Simulation', 'Energy analysis (SEA)', 'pytta.sea', 'SEAPanel',
      'Two rooms and a wall as three subsystems, with the paths of the sound'),
+    ('Simulation', 'Noise map', 'pytta.noisemap', 'NoiseMapPanel',
+     'A-weighted level over a site with two sources and a barrier (ISO 9613-2)'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

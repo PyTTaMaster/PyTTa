@@ -98,6 +98,10 @@ Tools of the menu
    :width: 620
    :alt: sea_SEAPanel
 
+.. image:: _static/screens/noisemap_NoiseMapPanel.png
+   :width: 620
+   :alt: noisemap_NoiseMapPanel
+
 Voice editor
 ------------
 
