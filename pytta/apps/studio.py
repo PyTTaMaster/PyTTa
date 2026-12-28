@@ -40,6 +40,8 @@ TOOLS = (
      'An adaptive filter learning an unknown system: LMS, NLMS and RLS'),
     ('Processing', 'Audio features', 'pytta.features', 'FeaturesPanel',
      'Mel spectrogram, MFCC and onsets of a short melody'),
+    ('Processing', 'Crossover', 'pytta.crossover', 'CrossoverPanel',
+     'Butterworth and Linkwitz-Riley crossovers, with the sum of the two drivers'),
     ('Measurement', 'Source localization', 'pytta.localization', 'ArrayPanel',
      'Direction of a source with a microphone array: delay-and-sum map'),
     ('Measurement', 'Modal analysis', 'pytta.modal', 'ModalPanel',

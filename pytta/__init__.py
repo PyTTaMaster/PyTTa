@@ -195,6 +195,9 @@ Modules:
     * pytta.features:
         audio features: mel spectrogram, MFCC and onset detection;
 
+    * pytta.crossover:
+        loudspeaker crossovers: Butterworth and Linkwitz-Riley filters and their sum;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -273,6 +276,7 @@ from . import localization
 from . import modal
 from . import machinery
 from . import features
+from . import crossover
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -336,6 +340,7 @@ __all__ = [  # Apps
            'modal',
            'machinery',
            'features',
+           'crossover',
            'rooms',
 
            # Functions
