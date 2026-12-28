@@ -115,5 +115,6 @@ Modules:
    diffusion
    mpp
    porousfit
+   monitoring
    edu_pt
    properties

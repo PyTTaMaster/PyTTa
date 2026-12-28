@@ -64,6 +64,8 @@ TOOLS = (
      'Absorption of a microperforated panel in front of a cavity'),
     ('Rooms', 'Flow resistivity fit', 'pytta.porousfit', 'PorousFitPanel',
      'Flow resistivity of a porous layer from its measured absorption'),
+    ('Environment', 'Noise monitoring', 'pytta.monitoring', 'MonitoringPanel',
+     'A day at a monitoring station: period levels, L den, statistical levels and events'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

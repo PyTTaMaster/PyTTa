@@ -222,6 +222,9 @@ Modules:
     * pytta.porousfit:
         flow resistivity of a porous absorber from its absorption (Delany and Bazley);
 
+    * pytta.monitoring:
+        long-term noise monitoring: L_den, statistical levels and events;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -309,6 +312,7 @@ from . import stage
 from . import diffusion
 from . import mpp
 from . import porousfit
+from . import monitoring
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -381,6 +385,7 @@ __all__ = [  # Apps
            'diffusion',
            'mpp',
            'porousfit',
+           'monitoring',
            'rooms',
 
            # Functions
