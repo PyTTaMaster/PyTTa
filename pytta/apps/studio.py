@@ -74,7 +74,7 @@ def catalogue():
             for tool in TOOLS]
 
 
-def open_tool(name, show=True, **values):
+def open_tool(name, show=True, theme='dark', **values):
     """
     Open a tool by its name in the menu, or by the name of its class.
 
@@ -87,6 +87,10 @@ def open_tool(name, show=True, **values):
         * show (True), (bool):
             False builds the window without showing it;
 
+        * theme ('dark'), (str):
+            'dark', the look of the menu, or 'light', the plain look of
+            matplotlib;
+
         * values:
             starting values of its controls.
 
@@ -96,10 +100,15 @@ def open_tool(name, show=True, **values):
         * window:
             the window of the tool.
     """
+    from pytta.edu._demo import set_theme
     for tool in catalogue():
         if name in (tool['name'], tool['class']):
             module = importlib.import_module(tool['module'])
-            return getattr(module, tool['class'])(show=show, **values)
+            previous = set_theme(theme)
+            try:
+                return getattr(module, tool['class'])(show=show, **values)
+            finally:
+                set_theme(previous)
     raise ValueError("No tool is called '%s'. The tools are %s."
                      % (name, [tool['name'] for tool in catalogue()]))
 

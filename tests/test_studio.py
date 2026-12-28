@@ -67,6 +67,33 @@ class TestStudio(unittest.TestCase):
         with self.assertRaises(ValueError):
             studio.open_tool('No such tool')
 
+    def test_tools_take_the_dark_look_of_the_menu_and_keep_it(self):
+        from matplotlib.colors import to_hex
+        from pytta.edu._demo import DARK, get_theme
+        for tool in studio.catalogue():
+            window = studio.open_tool(tool['name'], show=False)
+            if not hasattr(window, 'theme'):
+                continue
+            self.assertEqual(window.theme, 'dark', tool['name'])
+            self.assertEqual(to_hex(window.figure.get_facecolor()),
+                             DARK['background'])
+            # After a change the plots are drawn again, still dark, and
+            # nothing is left in black on the dark background.
+            name = (window.sliders or window.choices)[0][0]
+            window.set(name, window.values[name])
+            for axes in window.figure.axes:
+                self.assertEqual(to_hex(axes.get_facecolor()), DARK['axes'])
+                for line in axes.lines:
+                    self.assertNotIn(to_hex(line.get_color()),
+                                     ('#000000', '#595959'), tool['name'])
+        # The theme of the session is left as it was, and a tool can
+        # still be opened in the light look.
+        self.assertEqual(get_theme(), 'light')
+        first = [tool for tool in studio.catalogue()
+                 if tool['subject'] != 'Teaching'][0]
+        light = studio.open_tool(first['name'], show=False, theme='light')
+        self.assertEqual(to_hex(light.figure.get_facecolor()), '#ffffff')
+
     def test_command_line_lists_the_tools(self):
         output = io.StringIO()
         with redirect_stdout(output):

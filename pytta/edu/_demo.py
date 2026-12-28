@@ -14,6 +14,42 @@ import numpy as np
 from ._language import translate
 
 
+#: Colours of the dark theme of the windows.
+DARK = {'background': '#12161c', 'axes': '#1c232d', 'grid': '#2a3442',
+        'text': '#e8edf2', 'faint': '#8794a3', 'accent': '#4fb3ff'}
+
+_theme = ['light']
+
+
+def set_theme(theme='light'):
+    """
+    Choose the look of the windows opened from here on: 'light', the
+    plain look of matplotlib, good for a projector, or 'dark', the look
+    of the menu of `pytta.apps.studio`. It returns the theme that was
+    set before.
+    """
+    if theme not in ('light', 'dark'):
+        raise ValueError("'theme' is 'light' or 'dark'.")
+    previous = _theme[0]
+    _theme[0] = theme
+    return previous
+
+
+def get_theme():
+    """The theme that new windows take, 'light' or 'dark'."""
+    return _theme[0]
+
+
+def _is_dark_grey(colour):
+    from matplotlib.colors import to_rgb
+    try:
+        red, green, blue = to_rgb(colour)
+    except (ValueError, TypeError):
+        return False
+    return max(red, green, blue) - min(red, green, blue) < 0.08 \
+        and red < 0.55
+
+
 class Demo(object):
     """
     Base class of the demonstrations.
@@ -50,6 +86,7 @@ class Demo(object):
         from matplotlib.widgets import Button, RadioButtons, Slider
 
         self.values = {}
+        self.theme = get_theme()
         self._limits, self._options = {}, {}
         for name, _, low, high, start, _ in self.sliders:
             self.values[name] = float(start)
@@ -115,6 +152,7 @@ class Demo(object):
                 self._playButton.on_clicked(lambda event: self.play())
         self.draw()
         self._translate_plots()
+        self._apply_theme()
         if show:
             plt.show(block=False)
 
@@ -171,10 +209,63 @@ class Demo(object):
                     axis.set_ticks(axis.get_ticklocs())
                     axis.set_ticklabels(shown)
 
+    def _apply_theme(self):
+        # The dark look, put on after every drawing, because clearing
+        # the axes brings the colours of matplotlib back.
+        if self.theme != 'dark':
+            return
+        self.figure.set_facecolor(DARK['background'])
+        for text in self.figure.texts:
+            text.set_color(DARK['text'])
+        for axes in self.figure.axes:
+            axes.set_facecolor(DARK['axes'])
+            for spine in axes.spines.values():
+                spine.set_color(DARK['grid'])
+            axes.tick_params(colors=DARK['faint'], which='both')
+            axes.xaxis.label.set_color(DARK['text'])
+            axes.yaxis.label.set_color(DARK['text'])
+            axes.title.set_color(DARK['text'])
+            for text in axes.texts:
+                text.set_color(DARK['text'])
+            # What was drawn in black or dark grey would not be seen.
+            for line in axes.lines:
+                if _is_dark_grey(line.get_color()):
+                    line.set_color(DARK['text'])
+                if _is_dark_grey(line.get_markerfacecolor()):
+                    line.set_markerfacecolor(DARK['text'])
+                    line.set_markeredgecolor(DARK['text'])
+            for collection in axes.collections:
+                colours = collection.get_edgecolor()
+                if len(colours) == 1 and _is_dark_grey(colours[0][:3]):
+                    collection.set_edgecolor(DARK['text'])
+            legend = axes.get_legend()
+            if legend is not None:
+                legend.get_frame().set_facecolor(DARK['background'])
+                legend.get_frame().set_edgecolor(DARK['grid'])
+                for text in legend.get_texts():
+                    text.set_color(DARK['text'])
+                for handle in legend.get_lines():
+                    if _is_dark_grey(handle.get_color()):
+                        handle.set_color(DARK['text'])
+        for slider in self._sliderWidgets.values():
+            slider.label.set_color(DARK['text'])
+            slider.valtext.set_color(DARK['text'])
+            slider.poly.set_facecolor(DARK['accent'])
+            slider.track.set_facecolor(DARK['grid'])
+        for radio in self._choiceWidgets.values():
+            for label in radio.labels:
+                label.set_color(DARK['text'])
+        if self._has_sound():
+            self._playButton.color = DARK['axes']
+            self._playButton.hovercolor = DARK['grid']
+            self._playButton.ax.set_facecolor(DARK['axes'])
+            self._playButton.label.set_color(DARK['text'])
+
     def _changed(self, name, value):
         self._store(name, value)
         self.draw()
         self._translate_plots()
+        self._apply_theme()
         self.figure.canvas.draw_idle()
 
     def set(self, name=None, value=None, **values):
@@ -198,6 +289,7 @@ class Demo(object):
                 widget.eventson = True
         self.draw()
         self._translate_plots()
+        self._apply_theme()
         self.figure.canvas.draw_idle()
 
     def play(self):
