@@ -94,6 +94,10 @@ Tools of the menu
    :width: 620
    :alt: multilayer_WallPanel
 
+.. image:: _static/screens/sea_SEAPanel.png
+   :width: 620
+   :alt: sea_SEAPanel
+
 Voice editor
 ------------
 

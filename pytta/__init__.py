@@ -234,6 +234,9 @@ Modules:
     * pytta.multilayer:
         sound insulation of layered walls by transfer matrices;
 
+    * pytta.sea:
+        statistical energy analysis: power balance between subsystems;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -325,6 +328,7 @@ from . import monitoring
 from . import session
 from . import fdtd
 from . import multilayer
+from . import sea
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -401,6 +405,7 @@ __all__ = [  # Apps
            'session',
            'fdtd',
            'multilayer',
+           'sea',
            'rooms',
 
            # Functions

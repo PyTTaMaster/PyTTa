@@ -121,5 +121,6 @@ Modules:
    session
    fdtd
    multilayer
+   sea
    edu_pt
    properties

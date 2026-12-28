@@ -74,6 +74,8 @@ TOOLS = (
      'A pulse in a room by finite differences: reflection, diffraction, modes'),
     ('Simulation', 'Multilayer wall', 'pytta.multilayer', 'WallPanel',
      'Sound reduction index of a wall of plates, air gaps and porous fills'),
+    ('Simulation', 'Energy analysis (SEA)', 'pytta.sea', 'SEAPanel',
+     'Two rooms and a wall as three subsystems, with the paths of the sound'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
