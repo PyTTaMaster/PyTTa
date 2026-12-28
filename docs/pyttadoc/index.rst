@@ -98,5 +98,6 @@ Modules:
    hearing
    gammatone
    masking
+   headphones
    edu_pt
    properties

@@ -174,6 +174,9 @@ Modules:
     * pytta.masking:
         masking by the power spectrum model with roex auditory filters;
 
+    * pytta.headphones:
+        calibration and equalization of headphones;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -245,6 +248,7 @@ from . import iec61260
 from . import hearing
 from . import gammatone
 from . import masking
+from . import headphones
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -301,6 +305,7 @@ __all__ = [  # Apps
            'hearing',
            'gammatone',
            'masking',
+           'headphones',
            'rooms',
 
            # Functions
