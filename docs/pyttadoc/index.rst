@@ -104,5 +104,6 @@ Modules:
    adaptive
    localization
    modal
+   machinery
    edu_pt
    properties

@@ -189,6 +189,9 @@ Modules:
     * pytta.modal:
         experimental modal analysis (peak picking, least squares fit, mode shapes, MAC);
 
+    * pytta.machinery:
+        rotating machinery: order tracking, speed maps and bearing envelope analysis;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -265,6 +268,7 @@ from . import transforms
 from . import adaptive
 from . import localization
 from . import modal
+from . import machinery
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -326,6 +330,7 @@ __all__ = [  # Apps
            'adaptive',
            'localization',
            'modal',
+           'machinery',
            'rooms',
 
            # Functions

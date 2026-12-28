@@ -42,6 +42,8 @@ TOOLS = (
      'Direction of a source with a microphone array: delay-and-sum map'),
     ('Measurement', 'Modal analysis', 'pytta.modal', 'ModalPanel',
      'Natural frequencies, damping and mode shapes of a beam from its FRFs'),
+    ('Measurement', 'Rotating machinery', 'pytta.machinery', 'MachineryPanel',
+     'Order tracking, Campbell diagram and envelope analysis of a bearing'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
