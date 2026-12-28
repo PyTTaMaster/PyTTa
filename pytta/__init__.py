@@ -204,6 +204,9 @@ Modules:
     * pytta.speechtest:
         speech-in-noise test: adaptive speech reception threshold;
 
+    * pytta.psychophysics:
+        adaptive procedures for thresholds (staircases, stochastic approximation, Bayesian);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -285,6 +288,7 @@ from . import features
 from . import crossover
 from . import audiometry
 from . import speechtest
+from . import psychophysics
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -351,6 +355,7 @@ __all__ = [  # Apps
            'crossover',
            'audiometry',
            'speechtest',
+           'psychophysics',
            'rooms',
 
            # Functions

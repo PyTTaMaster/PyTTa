@@ -109,5 +109,6 @@ Modules:
    crossover
    audiometry
    speechtest
+   psychophysics
    edu_pt
    properties
