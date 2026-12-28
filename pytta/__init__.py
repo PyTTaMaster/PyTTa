@@ -201,6 +201,9 @@ Modules:
     * pytta.audiometry:
         pure-tone audiometry: ascending method of ISO 8253-1, audiogram, pure-tone average;
 
+    * pytta.speechtest:
+        speech-in-noise test: adaptive speech reception threshold;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -281,6 +284,7 @@ from . import machinery
 from . import features
 from . import crossover
 from . import audiometry
+from . import speechtest
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -346,6 +350,7 @@ __all__ = [  # Apps
            'features',
            'crossover',
            'audiometry',
+           'speechtest',
            'rooms',
 
            # Functions

@@ -50,6 +50,8 @@ TOOLS = (
      'Order tracking, Campbell diagram and envelope analysis of a bearing'),
     ('Hearing', 'Audiometry', 'pytta.audiometry', 'AudiometryPanel',
      'The ascending method of ISO 8253-1 with a simulated listener, and the audiogram'),
+    ('Hearing', 'Speech in noise', 'pytta.speechtest', 'SpeechTestPanel',
+     'The adaptive procedure for the speech reception threshold, with a simulated listener'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

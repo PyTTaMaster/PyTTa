@@ -108,5 +108,6 @@ Modules:
    features
    crossover
    audiometry
+   speechtest
    edu_pt
    properties
