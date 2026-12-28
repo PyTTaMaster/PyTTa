@@ -228,6 +228,9 @@ Modules:
     * pytta.session:
         measurement session as a project folder, and batch analysis of audio files;
 
+    * pytta.fdtd:
+        sound waves in two dimensions by finite differences in the time domain;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -317,6 +320,7 @@ from . import mpp
 from . import porousfit
 from . import monitoring
 from . import session
+from . import fdtd
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -391,6 +395,7 @@ __all__ = [  # Apps
            'porousfit',
            'monitoring',
            'session',
+           'fdtd',
            'rooms',
 
            # Functions

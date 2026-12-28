@@ -119,5 +119,6 @@ Modules:
    porousfit
    monitoring
    session
+   fdtd
    edu_pt
    properties

@@ -86,6 +86,10 @@ Tools of the menu
    :width: 620
    :alt: monitoring_MonitoringPanel
 
+.. image:: _static/screens/fdtd_FDTDPanel.png
+   :width: 620
+   :alt: fdtd_FDTDPanel
+
 Voice editor
 ------------
 
