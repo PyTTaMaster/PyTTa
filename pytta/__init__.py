@@ -186,6 +186,9 @@ Modules:
     * pytta.localization:
         source localization with microphone arrays (GCC-PHAT, delay-and-sum);
 
+    * pytta.modal:
+        experimental modal analysis (peak picking, least squares fit, mode shapes, MAC);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -261,6 +264,7 @@ from . import headphones
 from . import transforms
 from . import adaptive
 from . import localization
+from . import modal
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -321,6 +325,7 @@ __all__ = [  # Apps
            'transforms',
            'adaptive',
            'localization',
+           'modal',
            'rooms',
 
            # Functions

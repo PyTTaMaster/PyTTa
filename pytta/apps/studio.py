@@ -40,6 +40,8 @@ TOOLS = (
      'An adaptive filter learning an unknown system: LMS, NLMS and RLS'),
     ('Measurement', 'Source localization', 'pytta.localization', 'ArrayPanel',
      'Direction of a source with a microphone array: delay-and-sum map'),
+    ('Measurement', 'Modal analysis', 'pytta.modal', 'ModalPanel',
+     'Natural frequencies, damping and mode shapes of a beam from its FRFs'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

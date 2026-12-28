@@ -103,5 +103,6 @@ Modules:
    transforms
    adaptive
    localization
+   modal
    edu_pt
    properties
