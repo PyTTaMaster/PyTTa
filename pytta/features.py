@@ -36,7 +36,7 @@ import numpy as np
 import scipy.signal as ss
 from scipy.fft import dct
 
-from .edu._demo import Demo
+from .edu._demo import SIGNALS, SoundDemo
 
 
 __all__ = ['hz_to_mel', 'mel_to_hz', 'mel_filterbank', 'mel_spectrogram',
@@ -228,7 +228,7 @@ def onsets(signal, samplingRate, numSamples=1024, hop=256, sensitivity=1.5,
     return time[peaks], time, flux
 
 
-class FeaturesPanel(Demo):
+class FeaturesPanel(SoundDemo):
     """
     A short melody of plucked notes and what each feature makes of it:
     the mel spectrogram, the MFCC, and the spectral flux with the
@@ -241,8 +241,10 @@ class FeaturesPanel(Demo):
                ('tempo', 'Notes per second', 1., 8., 4., 0.5),
                ('noise', 'Noise [dB]', -80., -10., -50., 5.))
     choices = (('feature', 'Feature', ('mel spectrogram', 'MFCC',
-                                       'onsets')),)
+                                       'onsets')),
+               ('signal', 'Signal', ('melody',) + SIGNALS))
     samplingRate = 16000
+    soundDuration = 4.
 
     def build(self, area):
         grid = area.subgridspec(2, 1, hspace=0.38, height_ratios=(1, 2))
@@ -267,9 +269,16 @@ class FeaturesPanel(Demo):
         return signal + 10**(self.values['noise'] / 20) \
             * rng.standard_normal(time.size), starts
 
+    def signal(self):
+        """The signal of the panel: its melody, with the instants of
+        its notes, or another test signal or a file, without them."""
+        if self.values['signal'] == 'melody':
+            return self.melody()
+        return self.source(self.samplingRate), np.zeros(0)
+
     def draw(self):
         fs = self.samplingRate
-        signal, starts = self.melody()
+        signal, starts = self.signal()
         self.signalAxes.clear()
         self.signalAxes.plot(np.arange(signal.size) / fs, signal,
                              color='0.35', linewidth=0.6)
@@ -303,4 +312,4 @@ class FeaturesPanel(Demo):
         self.starts = starts
 
     def sound(self):
-        return 0.3 * self.melody()[0], self.samplingRate
+        return 0.3 * self.signal()[0], self.samplingRate

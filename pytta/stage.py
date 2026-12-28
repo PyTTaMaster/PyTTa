@@ -29,7 +29,7 @@ Available functions and window:
 
 import numpy as np
 
-from .edu._demo import Demo
+from .edu._demo import SoundDemo
 
 
 __all__ = ['support', 'StagePanel']
@@ -82,7 +82,7 @@ def support(ir, samplingRate, startTime=None):
                 'startTime': float(startTime)}
 
 
-class StagePanel(Demo):
+class StagePanel(SoundDemo):
     """
     A model of a stage: the direct sound at 1 m, the reflection of the
     floor, one from a shell behind the players, and the reverberation
@@ -91,6 +91,10 @@ class StagePanel(Demo):
     as its reflection arrives after 20 ms: closer than 3.9 m it falls
     before the window and is not counted. A longer and louder
     reverberation raises the late support.
+
+    With 'measured file' chosen, the supports are those of an impulse
+    response loaded from a WAV file at the foot of the window, measured
+    on a stage at 1 m from the source, in place of the model.
     """
 
     title = 'Stage support'
@@ -101,7 +105,9 @@ class StagePanel(Demo):
                 0.1),
                ('level', 'Level of the reverberation [dB]', -40., -10.,
                 -24., 1.))
+    choices = (('response', 'Response', ('model', 'measured file')),)
     samplingRate = 16000
+    soundDuration = 3.
 
     def build(self, area):
         self.axes = self.figure.add_subplot(area)
@@ -128,10 +134,23 @@ class StagePanel(Demo):
         tail *= 10**(self.values['level'] / 20) / np.sqrt(np.sum(tail**2))
         return ir + tail
 
+    def load_sound(self, fileName):
+        SoundDemo.load_sound(self, fileName)
+        self.set(response='measured file')
+
     def draw(self):
         fs = self.samplingRate
         ir = self.response()
         self.result = support(ir, fs, startTime=0.)
+        measured = self.loaded() if self.values['response'] \
+            == 'measured file' else None
+        if measured is not None:
+            # The response of the file, at its own sampling rate, from
+            # the arrival of its direct sound.
+            fs = self._loaded[1]
+            self.result = support(measured, fs)
+            ir = measured[int(round(self.result['startTime'] * fs)):]
+            ir = ir / np.max(np.abs(ir))
         time = 1000 * np.arange(ir.size) / fs
         axes = self.axes
         axes.clear()

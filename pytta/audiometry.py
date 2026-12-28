@@ -45,7 +45,7 @@ Available functions and window:
 import numpy as np
 import scipy.signal as ss
 
-from .edu._demo import Demo
+from .edu._demo import SIGNALS, SoundDemo
 
 
 __all__ = ['FREQUENCIES', 'simulated_listener', 'ascending_method',
@@ -287,13 +287,19 @@ SHAPES = {
 }
 
 
-class AudiometryPanel(Demo):
+class AudiometryPanel(SoundDemo):
     """
     An audiometer with a simulated listener. The ascending method runs
     at every frequency, and the audiogram found is drawn over the true
     one of the listener; below it, the track of levels at one
     frequency, with the tones heard and not heard. A less consistent
     listener makes the track longer and the audiogram less exact.
+
+    The Play button plays the signal chosen, or a WAV file loaded at
+    the foot of the window, attenuated at each frequency by the hearing
+    levels of the audiogram found: what that hearing lets through of a
+    sound, as far as the raised threshold goes. It understates a real
+    loss, which also distorts.
     """
 
     title = 'Pure-tone audiometry'
@@ -303,7 +309,12 @@ class AudiometryPanel(Demo):
                ('track', 'Frequency of the track shown [Hz]', 125., 8000.,
                 1000., 125.))
     choices = (('hearing', 'Hearing', tuple(SHAPES)),
-               ('method', 'Procedure', ('three of five', 'two of three')))
+               ('method', 'Procedure', ('three of five', 'two of three')),
+               ('signal', 'Signal', ('speech-like',) + tuple(
+                   kind for kind in SIGNALS if kind != 'speech-like')))
+    figureSize = (10.5, 8.5)
+    #: Sampling rate of what is played, in Hz.
+    playRate = 32000
 
     def build(self, area):
         grid = area.subgridspec(2, 1, hspace=0.38, height_ratios=(2, 1))
@@ -348,3 +359,11 @@ class AudiometryPanel(Demo):
         axes.set_xlabel('Tone number at %g Hz' % FREQUENCIES[shown])
         axes.set_ylabel('Level [dB HL]')
         axes.legend(loc='upper right', fontsize=8, ncol=2)
+
+    def sound(self):
+        levels = np.where(np.isfinite(self.thresholds), self.thresholds,
+                          120.)
+        taps = hearing_loss_filter(FREQUENCIES, levels, self.playRate)
+        return 0.5 * ss.fftconvolve(self.source(self.playRate), taps), \
+            self.playRate
+

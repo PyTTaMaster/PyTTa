@@ -40,7 +40,7 @@ Available functions and window:
 import numpy as np
 import scipy.signal as ss
 
-from .edu._demo import Demo
+from .edu._demo import SIGNALS, SoundDemo
 
 
 __all__ = ['KINDS', 'design', 'responses', 'split', 'alignment_delay',
@@ -161,11 +161,13 @@ def alignment_delay(offset, speedOfSound=343.):
     return offset / speedOfSound
 
 
-class CrossoverPanel(Demo):
+class CrossoverPanel(SoundDemo):
     """
     The two branches of a crossover and their sum, as the type, the
     crossover frequency, the polarity and the position of the tweeter
-    change.
+    change. The Play button plays the signal chosen, or a WAV file
+    loaded at the foot of the window, through the woofer branch, the
+    tweeter branch, or their sum with the delay and the polarity set.
     """
 
     title = 'Loudspeaker crossover'
@@ -177,8 +179,14 @@ class CrossoverPanel(Demo):
     choices = (('kind', 'Type', ('Linkwitz-Riley 4', 'Linkwitz-Riley 2',
                                  'Linkwitz-Riley 8', 'Butterworth 1',
                                  'Butterworth 2', 'Butterworth 3')),
-               ('polarity', 'Tweeter polarity', ('normal', 'inverted')))
+               ('polarity', 'Tweeter polarity', ('normal', 'inverted')),
+               ('listen', 'Listen to', ('sum', 'woofer', 'tweeter')),
+               ('signal', 'Signal', ('pink noise',) + tuple(
+                   kind for kind in SIGNALS if kind != 'pink noise')))
     samplingRate = 96000
+    figureSize = (10.5, 8)
+    #: Sampling rate of what is played, in Hz.
+    playRate = 48000
 
     def build(self, area):
         grid = area.subgridspec(2, 1, hspace=0.38, height_ratios=(2, 1))
@@ -216,3 +224,20 @@ class CrossoverPanel(Demo):
         axes.set_ylim(-190, 190)
         axes.set_xlabel('Frequency [Hz]')
         axes.set_ylabel('Phase between drivers [deg]')
+
+    def sound(self):
+        fs = self.playRate
+        low, high = design(self.values['kind'], self.values['frequency'], fs)
+        woofer, tweeter = split(self.source(fs), low, high,
+                                invert=self.values['polarity'] == 'inverted')
+        # The tweeter behind the woofer arrives later, by whole samples.
+        shift = int(round(alignment_delay(self.values['offset'] / 1000.)
+                          * fs))
+        if shift > 0:
+            tweeter = np.concatenate([np.zeros(shift), tweeter[:-shift]])
+        elif shift < 0:
+            woofer = np.concatenate([np.zeros(-shift), woofer[:shift]])
+        played = {'sum': woofer + tweeter, 'woofer': woofer,
+                  'tweeter': tweeter}[self.values['listen']]
+        return 0.3 * played, fs
+

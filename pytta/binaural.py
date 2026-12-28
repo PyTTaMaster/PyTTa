@@ -50,7 +50,7 @@ Available functions and window:
 import numpy as np
 import scipy.signal as ss
 
-from .edu._demo import Demo
+from .edu._demo import SIGNALS, SoundDemo
 
 
 __all__ = ['woodworth_itd', 'spherical_head_hrir', 'itd', 'ild', 'render',
@@ -284,12 +284,14 @@ def interpolate_hrir(first, second, weight, samplingRate):
     return _shift(aligned, weight * lag)
 
 
-class BinauralPanel(Demo):
+class BinauralPanel(SoundDemo):
     """
     A source moved around a spherical head: the response of each ear,
     the interaural level difference along frequency, and the
     interaural time difference against the formula of Woodworth. The
-    button plays a noise burst at that direction, for headphones.
+    Play button plays the signal chosen from that direction, for
+    headphones: a noise burst, pink noise, clicks, a made-up voice,
+    music, a sweep, or a WAV file loaded at the foot of the window.
     """
 
     title = 'Binaural cues'
@@ -297,6 +299,7 @@ class BinauralPanel(Demo):
     sliders = (('azimuth', 'Direction of the source [deg]', -90., 90., 45.,
                 1.),
                ('radius', 'Radius of the head [cm]', 6., 11., 8.75, 0.25))
+    choices = (('signal', 'Signal', SIGNALS),)
     samplingRate = 44100
 
     def build(self, area):
@@ -343,9 +346,7 @@ class BinauralPanel(Demo):
         axes.legend(loc='upper left', fontsize=8)
 
     def sound(self):
-        rng = np.random.default_rng(0)
-        burst = rng.standard_normal(self.samplingRate // 2) \
-            * np.hanning(self.samplingRate // 2)
-        return 0.2 * pan(burst, self.values['azimuth'], self.samplingRate,
+        return 0.3 * pan(self.source(self.samplingRate),
+                         self.values['azimuth'], self.samplingRate,
                          radius=self.values['radius'] / 100.), \
             self.samplingRate

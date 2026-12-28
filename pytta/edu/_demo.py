@@ -43,6 +43,132 @@ def get_theme():
     return _theme[0]
 
 
+#: Test signals that a window with sound offers, besides a file.
+SIGNALS = ('noise burst', 'pink noise', 'clicks', 'speech-like', 'music',
+           'sweep', 'file')
+
+
+def sample_signal(kind, samplingRate, duration=2., seed=0):
+    """
+    A test signal, with a peak of 1.
+
+    Parameters (default), (type):
+    ------------------------------
+
+        * kind (), (str):
+            'noise burst', a burst of white noise that fades in and
+            out; 'pink noise', with the same power in each octave;
+            'clicks', four per second; 'speech-like', a made-up voice
+            that moves through three vowels in syllables; 'music',
+            plucked notes of a chord; or 'sweep', a tone that glides
+            from 100 Hz upward;
+
+        * samplingRate (), (int):
+            sampling rate, in Hz;
+
+        * duration (2.), (float):
+            length, in seconds;
+
+        * seed (0), (int):
+            seed of the noises.
+    """
+    from scipy import signal as ss
+    count = int(round(duration * samplingRate))
+    time = np.arange(count) / samplingRate
+    rng = np.random.default_rng(seed)
+    if kind == 'noise burst':
+        x = rng.standard_normal(count) * np.hanning(count)
+    elif kind == 'pink noise':
+        spectrum = np.fft.rfft(rng.standard_normal(count))
+        frequency = np.fft.rfftfreq(count, 1 / samplingRate)
+        spectrum[1:] /= np.sqrt(frequency[1:])
+        spectrum[frequency < 20.] = 0.
+        x = np.fft.irfft(spectrum, count)
+    elif kind == 'clicks':
+        x = np.zeros(count)
+        x[::max(samplingRate // 4, 1)] = 1.
+        b, a = ss.butter(2, min(6000., 0.45 * samplingRate),
+                         fs=samplingRate)
+        x = ss.lfilter(b, a, x)
+    elif kind == 'speech-like':
+        # Glottal pulses with a falling pitch, through three formants
+        # that move from one vowel to the next, in syllables.
+        pitch = 130. * (1 + 0.15 * np.sin(2 * np.pi * 0.7 * time))
+        phase = np.cumsum(pitch) / samplingRate
+        pulses = (np.diff(np.floor(phase), prepend=0.) > 0).astype(float)
+        vowels = np.array([[700., 1200., 2600.], [300., 2300., 3000.],
+                           [350., 800., 2400.]])
+        x = np.zeros(count)
+        syllable = max(int(0.3 * samplingRate), 1)
+        for start in range(0, count, syllable):
+            piece = pulses[start:start + syllable]
+            for formant in vowels[(start // syllable) % 3]:
+                if formant < 0.45 * samplingRate:
+                    radius = np.exp(-np.pi * 90. / samplingRate)
+                    piece = ss.lfilter([1.], [1., -2 * radius * np.cos(
+                        2 * np.pi * formant / samplingRate), radius**2],
+                        piece)
+            x[start:start + piece.size] = piece * np.hanning(piece.size)**0.5
+    elif kind == 'music':
+        x = np.zeros(count)
+        notes = 220. * 2**(np.array([0, 4, 7, 12, 7, 4, 0, 7]) / 12.)
+        for index, start in enumerate(np.arange(0., duration, 0.25)):
+            local = time - start
+            on = local >= 0
+            note = notes[index % notes.size]
+            x[on] += np.exp(-local[on] / 0.25) * sum(
+                np.sin(2 * np.pi * note * k * local[on]) / k
+                for k in (1, 2, 3, 4) if note * k < 0.45 * samplingRate)
+    elif kind == 'sweep':
+        x = ss.chirp(time, 100., duration, min(8000., 0.45 * samplingRate),
+                     method='logarithmic') * np.hanning(count)**0.25
+    else:
+        raise ValueError("'kind' is one of %s." % (SIGNALS[:-1],))
+    return x / np.max(np.abs(x))
+
+
+def read_sound(fileName, samplingRate=None):
+    """
+    Read a WAV file as one channel of numbers from -1 to 1.
+
+    Parameters (default), (type):
+    ------------------------------
+
+        * fileName (), (str):
+            a WAV file, of integers or of floating point. With several
+            channels, their mean is taken;
+
+        * samplingRate (None), (int):
+            sampling rate wanted, in Hz, to which the sound is
+            resampled. None keeps that of the file;
+
+    Return (type):
+    --------------
+
+        * samples (ndarray), samplingRate (int).
+    """
+    from fractions import Fraction
+    from scipy import signal as ss
+    from scipy.io import wavfile
+    rate, data = wavfile.read(fileName)
+    data = np.asarray(data)
+    if data.dtype.kind in 'iu':
+        scale = 128. if data.dtype == np.uint8 else \
+            float(np.iinfo(data.dtype).max)
+        samples = (data.astype(float) - (128. if data.dtype == np.uint8
+                                         else 0.)) / scale
+    else:
+        samples = data.astype(float)
+    if samples.ndim > 1:
+        samples = samples.mean(axis=1)
+    if samplingRate is not None and int(samplingRate) != int(rate):
+        ratio = Fraction(int(samplingRate), int(rate)).limit_denominator(1000)
+        samples = ss.resample_poly(samples, ratio.numerator,
+                                   ratio.denominator)
+        rate = samplingRate
+    return samples, int(rate)
+
+
 def _is_dark_grey(colour):
     from matplotlib.colors import to_rgb
     try:
@@ -178,11 +304,17 @@ class Demo(object):
             button.label.set_fontsize(8)
             button.on_clicked(lambda event, action=action: action())
             self._toolButtons[name] = button
+        self._extraAxes, self._extraButtons = [], []
+        self._build_extras()
         self.draw()
         self._translate_plots()
         self._apply_theme()
         if show:
             plt.show(block=False)
+
+    def _build_extras(self):
+        # More widgets, for the kinds of window that have them.
+        pass
 
     # To be written by the subclass ---------------------------------------
 
@@ -283,7 +415,7 @@ class Demo(object):
         for radio in self._choiceWidgets.values():
             for label in radio.labels:
                 label.set_color(DARK['text'])
-        buttons = list(self._toolButtons.values())
+        buttons = list(self._toolButtons.values()) + self._extraButtons
         if self._has_sound():
             buttons.append(self._playButton)
         for button in buttons:
@@ -329,7 +461,8 @@ class Demo(object):
         # The axes of the plots, without those of the controls.
         controls = [widget.ax for widget in self._sliderWidgets.values()] \
             + [widget.ax for widget in self._choiceWidgets.values()] \
-            + [button.ax for button in self._toolButtons.values()]
+            + [button.ax for button in self._toolButtons.values()] \
+            + self._extraAxes
         if self._has_sound():
             controls.append(self._playButton.ax)
         return [axes for axes in self.figure.axes if axes not in controls]
@@ -527,3 +660,79 @@ class Demo(object):
         """Close the window."""
         import matplotlib.pyplot as plt
         plt.close(self.figure)
+
+
+class SoundDemo(Demo):
+    """
+    A window that works on a sound: a set of test signals to choose
+    from, and the sound of the person who uses it.
+
+    A subclass adds ('signal', 'Signal', SIGNALS), or some of them, to
+    its `choices`, and takes the sound from `source(samplingRate)`. The
+    window then has, at its foot, the name of a WAV file and a Load
+    button: the file is read, taken to one channel and to the sampling
+    rate of the window, cut to `soundDuration`, and becomes the signal
+    'file'. `load_sound(fileName)` does the same from a script.
+    """
+
+    #: Longest sound taken from a file or made, in seconds.
+    soundDuration = 3.
+
+    def _build_extras(self):
+        from matplotlib.widgets import Button, TextBox
+        self._loaded = None
+        self._soundBox = TextBox(self.figure.add_axes([0.20, 0.006, 0.52,
+                                                       0.03]),
+                                 'Sound file (.wav) ', initial='')
+        self._loadButton = Button(self.figure.add_axes([0.74, 0.006, 0.08,
+                                                        0.03]), 'Load')
+        self._loadButton.on_clicked(lambda event: self._load_clicked())
+        self._extraButtons.append(self._loadButton)
+        self._extraAxes += [self._soundBox.ax, self._loadButton.ax]
+
+    def _load_clicked(self):
+        name = self._soundBox.text.strip()
+        try:
+            self.load_sound(name)
+            self._say('loaded %s' % name)
+        except Exception as error:
+            self._say('could not load %s: %s' % (name or 'the file', error))
+
+    def load_sound(self, fileName):
+        """Take a WAV file as the signal of the window, and choose
+        'file' where the window has a choice of signals."""
+        samples, rate = read_sound(fileName)
+        if samples.size < 16:
+            raise ValueError("The file holds no sound.")
+        self._loaded = (samples, rate, fileName)
+        if 'signal' in self._options and 'file' in self._options['signal']:
+            self.set(signal='file')
+        else:
+            self.set()
+
+    def loaded(self, samplingRate=None):
+        """The sound of the file that was loaded, at a sampling rate
+        (None for its own) and cut to `soundDuration`, or None."""
+        if self._loaded is None:
+            return None
+        samples, rate, name = self._loaded
+        if samplingRate is not None and samplingRate != rate:
+            samples, rate = read_sound(name, samplingRate)
+        return samples[:int(self.soundDuration * rate)]
+
+    def source(self, samplingRate, duration=None):
+        """
+        The signal chosen, at a sampling rate: one of the test signals,
+        or the file that was loaded. With 'file' chosen and nothing
+        loaded, it is the noise burst.
+        """
+        kind = self.values.get('signal', 'noise burst')
+        if kind == 'file':
+            samples = self.loaded(samplingRate)
+            if samples is not None:
+                peak = np.max(np.abs(samples))
+                return samples / peak if peak > 0 else samples
+            kind = 'noise burst'
+        return sample_signal(kind, samplingRate,
+                           duration or min(self.soundDuration, 2.))
+

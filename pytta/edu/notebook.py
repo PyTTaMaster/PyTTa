@@ -96,6 +96,7 @@ def interact(demo, **values):
     if demo._has_sound():
         hidden.append(demo._playButton.ax)
     hidden += [button.ax for button in demo._toolButtons.values()]
+    hidden += demo._extraAxes
     for axes in hidden:
         axes.set_visible(False)
 

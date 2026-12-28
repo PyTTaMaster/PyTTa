@@ -40,7 +40,7 @@ Available functions and window:
 import numpy as np
 import scipy.signal as ss
 
-from .edu._demo import Demo
+from .edu._demo import SoundDemo
 
 
 __all__ = ['walsh_hadamard', 'sequency', 'cepstrum', 'analytic_signal',
@@ -215,7 +215,7 @@ def wavelet(x, samplingRate, frequencies, cycles=6.):
     return np.array(rows)
 
 
-class TransformsPanel(Demo):
+class TransformsPanel(SoundDemo):
     """
     A test signal on top and one transform of it below, to see what
     each transform brings out: the envelope and the frequency of a
@@ -229,7 +229,7 @@ class TransformsPanel(Demo):
                ('delay', 'Echo delay or modulation period [ms]', 2., 60.,
                 20., 1.))
     choices = (('signal', 'Signal', ('modulated tone', 'tone with echo',
-                                     'square wave', 'chirp')),
+                                     'square wave', 'chirp', 'file')),
                ('transform', 'Transform', ('Hilbert', 'cepstrum',
                                            'Walsh-Hadamard', 'wavelet',
                                            'Fourier')))
@@ -248,6 +248,16 @@ class TransformsPanel(Demo):
         f0 = self.values['frequency']
         period = self.values['delay'] / 1000.
         kind = self.values['signal']
+        if kind == 'file':
+            # The first half second of the file that was loaded, at the
+            # sampling rate of the panel; without one, the tone.
+            samples = self.loaded(fs)
+            if samples is not None:
+                piece = np.zeros(size)
+                piece[:min(size, samples.size)] = samples[:size]
+                peak = np.max(np.abs(piece))
+                return piece / peak if peak > 0 else piece
+            kind = 'modulated tone'
         if kind == 'modulated tone':
             return (1 + 0.6 * np.sin(2 * np.pi * time / period)) \
                 * np.sin(2 * np.pi * f0 * time)

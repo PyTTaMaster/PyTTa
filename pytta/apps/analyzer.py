@@ -23,7 +23,8 @@ weighting applies to everything shown.
 
 When the sound card cannot be opened, the window runs on a simulated
 input, a tone that glides over noise, and says so in its title, so that
-it can be tried on any computer. The same class analyses any source of
+it can be tried on any computer. A WAV file named at the foot of the
+window, with the Load button, is analysed in place of either. The same class analyses any source of
 blocks: `update(block)` takes one block at a time, which is how it is
 tested and how a recording can be played through it.
 
@@ -157,6 +158,7 @@ class Analyzer(object):
         from pytta.edu._demo import get_theme
         self._dark = get_theme() == 'dark'
         self._stream, self._timer, self._queue = None, None, queue.Queue()
+        self._file, self._filePosition, self.message = None, 0, ''
         self._phase, self._blocks = 0., 0
         self.frequency = np.fft.rfftfreq(blockSize, 1 / samplingRate)
         self._window = np.hanning(blockSize)
@@ -190,6 +192,16 @@ class Analyzer(object):
         self._readout.axis('off')
         self._text = self._readout.text(0., 0.9, '', va='top', fontsize=10,
                                         family='monospace')
+        # At the foot of the window, a WAV file to analyse in place of
+        # the sound card.
+        from matplotlib.widgets import TextBox
+        self._fileBox = TextBox(self.figure.add_axes([0.20, 0.006, 0.52,
+                                                      0.03]),
+                                'Sound file (.wav) ', initial='')
+        loadButton = Button(self.figure.add_axes([0.74, 0.006, 0.08, 0.03]),
+                            'Load')
+        loadButton.on_clicked(lambda event: self._load_clicked())
+        self._widgets['load'] = loadButton
         self._draw()
         if show:
             self.start()
@@ -290,11 +302,58 @@ class Analyzer(object):
         centres, levels = third_octave_levels(self.frequency, self._power)
         return levels - 10 * np.log10(0.5) + self.calibration
 
+    def load_file(self, fileName):
+        """
+        Analyse a WAV file in place of the sound card: it is read, taken
+        to one channel and to the sampling rate of the analyzer, and
+        played through the analysis block by block, over and over, at
+        the pace of the window. `file_block()` gives its next block,
+        for a script.
+        """
+        from pytta.edu._demo import read_sound
+        samples, _ = read_sound(fileName, self.samplingRate)
+        if samples.size < self.blockSize:
+            samples = np.concatenate([samples, np.zeros(self.blockSize
+                                                        - samples.size)])
+        self._file, self._filePosition = samples, 0
+        self.fileName = fileName
+        self.reset()
+        self._set_title()
+        self._draw()
+        self.figure.canvas.draw_idle()
+
+    def file_block(self):
+        """The next block of the file that was loaded, starting again
+        at its end."""
+        start = self._filePosition
+        block = self._file[start:start + self.blockSize]
+        self._filePosition = start + self.blockSize
+        if block.size < self.blockSize:
+            self._filePosition = 0
+            block = np.concatenate([block, np.zeros(self.blockSize
+                                                    - block.size)])
+        return block
+
+    def _load_clicked(self):
+        name = self._fileBox.text.strip()
+        try:
+            self.load_file(name)
+        except Exception as error:
+            self.message = 'could not load %s: %s' % (name or 'the file',
+                                                      error)
+            self.figure.suptitle('Real-time analyzer   (%s)' % self.message,
+                                 fontsize=11)
+            if self._dark:
+                self._style()
+            self.figure.canvas.draw_idle()
+
     # Drawing -------------------------------------------------------------
 
     def _set_title(self):
         title = 'Real-time analyzer' + (' (simulated input)'
                                         if self.simulated else '')
+        if self._file is not None:
+            title = 'Real-time analyzer (file)'
         self.figure.suptitle(title, fontsize=11)
         if self.figure.canvas.manager is not None:
             self.figure.canvas.manager.set_window_title(title)
@@ -368,9 +427,12 @@ class Analyzer(object):
         for name in ('view', 'weighting', 'timeConstant'):
             for label in self._widgets[name].labels:
                 label.set_color(DARK['text'])
-        button = self._widgets['reset']
-        button.color, button.hovercolor = DARK['axes'], DARK['grid']
-        button.label.set_color(DARK['text'])
+        for name in ('reset', 'load'):
+            button = self._widgets[name]
+            button.color, button.hovercolor = DARK['axes'], DARK['grid']
+            button.label.set_color(DARK['text'])
+        self._fileBox.label.set_color(DARK['text'])
+        self._fileBox.text_disp.set_color(DARK['text'])
 
     # Input ---------------------------------------------------------------
 
@@ -408,6 +470,9 @@ class Analyzer(object):
         self._timer.start()
 
     def _tick(self):
+        if self._file is not None:
+            self.update(self.file_block())
+            return
         if self.simulated:
             self.update(self.simulated_block())
             return
