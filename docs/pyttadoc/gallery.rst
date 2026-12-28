@@ -106,6 +106,14 @@ Tools of the menu
    :width: 620
    :alt: fem2d_FEMPanel
 
+.. image:: _static/screens/elements_ElementsPanel.png
+   :width: 620
+   :alt: elements_ElementsPanel
+
+.. image:: _static/screens/elements_SolidElementsPanel.png
+   :width: 620
+   :alt: elements_SolidElementsPanel
+
 Voice editor
 ------------
 

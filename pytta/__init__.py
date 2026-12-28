@@ -243,6 +243,9 @@ Modules:
     * pytta.fem2d:
         finite elements in two dimensions: modes and response of a room of any shape;
 
+    * pytta.elements:
+        library of finite elements: triangles, quadrilaterals, tetrahedra, hexahedra and prisms, linear and quadratic;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -337,6 +340,7 @@ from . import multilayer
 from . import sea
 from . import noisemap
 from . import fem2d
+from . import elements
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -416,6 +420,7 @@ __all__ = [  # Apps
            'sea',
            'noisemap',
            'fem2d',
+           'elements',
            'rooms',
 
            # Functions

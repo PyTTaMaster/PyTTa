@@ -124,5 +124,6 @@ Modules:
    sea
    noisemap
    fem2d
+   elements
    edu_pt
    properties

@@ -80,6 +80,10 @@ TOOLS = (
      'A-weighted level over a site with two sources and a barrier (ISO 9613-2)'),
     ('Simulation', 'Finite elements', 'pytta.fem2d', 'FEMPanel',
      'Modes and sound field of a room of any shape, by finite elements'),
+    ('Simulation', 'Element types', 'pytta.elements', 'ElementsPanel',
+     'Triangles and quadrilaterals, linear and quadratic, compared on the modes of a room'),
+    ('Simulation', 'Element types 3D', 'pytta.elements', 'SolidElementsPanel',
+     'Tetrahedra, hexahedra and prisms compared on the modes of a room'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
