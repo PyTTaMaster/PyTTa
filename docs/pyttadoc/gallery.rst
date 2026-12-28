@@ -102,6 +102,10 @@ Tools of the menu
    :width: 620
    :alt: noisemap_NoiseMapPanel
 
+.. image:: _static/screens/fem2d_FEMPanel.png
+   :width: 620
+   :alt: fem2d_FEMPanel
+
 Voice editor
 ------------
 

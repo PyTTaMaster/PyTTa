@@ -240,6 +240,9 @@ Modules:
     * pytta.noisemap:
         noise maps from point sources with the attenuations of ISO 9613-2;
 
+    * pytta.fem2d:
+        finite elements in two dimensions: modes and response of a room of any shape;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -333,6 +336,7 @@ from . import fdtd
 from . import multilayer
 from . import sea
 from . import noisemap
+from . import fem2d
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -411,6 +415,7 @@ __all__ = [  # Apps
            'multilayer',
            'sea',
            'noisemap',
+           'fem2d',
            'rooms',
 
            # Functions

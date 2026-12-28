@@ -78,6 +78,8 @@ TOOLS = (
      'Two rooms and a wall as three subsystems, with the paths of the sound'),
     ('Simulation', 'Noise map', 'pytta.noisemap', 'NoiseMapPanel',
      'A-weighted level over a site with two sources and a barrier (ISO 9613-2)'),
+    ('Simulation', 'Finite elements', 'pytta.fem2d', 'FEMPanel',
+     'Modes and sound field of a room of any shape, by finite elements'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )

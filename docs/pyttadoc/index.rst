@@ -123,5 +123,6 @@ Modules:
    multilayer
    sea
    noisemap
+   fem2d
    edu_pt
    properties
