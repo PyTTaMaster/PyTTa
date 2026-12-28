@@ -52,7 +52,7 @@ class TestTeacher(unittest.TestCase):
                             for entry in result['answers'].values()))
 
     def test_answer_key_of_every_script_is_all_correct(self):
-        self.assertEqual(len(LABS), 5)
+        self.assertEqual(len(LABS), 6)
         for path in LABS:
             with tempfile.TemporaryDirectory() as folder:
                 output = os.path.join(folder, 'key.ipynb')

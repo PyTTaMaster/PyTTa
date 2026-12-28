@@ -77,7 +77,7 @@ class TestLabs(unittest.TestCase):
         checker.reset()
 
     def test_there_is_a_script_for_each_subject(self):
-        self.assertEqual(len(LABS), 5)
+        self.assertEqual(len(LABS), 6)
 
     def test_every_script_runs_and_checks_its_exercises(self):
         # As handed to the student, with the answers left blank, every

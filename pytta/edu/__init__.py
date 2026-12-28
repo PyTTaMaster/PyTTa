@@ -75,6 +75,9 @@ The controls of the windows can be shown in Brazilian Portuguese:
 
     * pytta.edu.labs:
         the answer key and the marking of the laboratory scripts;
+
+    * pytta.edu.measure:
+        a first room measurement, with the sound card or a simulated room;
 """
 
 from ._language import set_language, get_language
@@ -98,5 +101,6 @@ from . import menu
 from . import transducers
 from . import notebook
 from . import labs
+from . import measure
 
-__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check', 'menu', 'transducers', 'notebook', 'labs']
+__all__ = ['set_language', 'get_language', 'signals', 'waves', 'listening', 'comparison', 'roomdesign', 'auralization', 'insulation', 'analogies', 'mufflers', 'boxes', 'arrays', 'vibration', 'synthesis', 'tuning', 'steps', 'check', 'menu', 'transducers', 'notebook', 'labs', 'measure']

@@ -127,9 +127,14 @@ explicação, demonstrações e exercícios de resposta conferida:
 * ``04_controle_de_ruido.ipynb``: lei da massa, parede dupla, câmara de
   expansão, ressonadores, isolamento de vibrações e absorvedor dinâmico;
 * ``05_psicoacustica.ipynb``: escada adaptativa, função psicométrica,
-  testes ABX e MUSHRA, fundamental ausente e precedência.
+  testes ABX e MUSHRA, fundamental ausente e precedência;
+* ``06_medicao.ipynb``: resposta impulsiva de uma sala com varredura,
+  a placa de som descontada por uma medição em loopback, a distância
+  medida com o som a partir de temperatura, umidade e pressão, e o
+  tempo de reverberação. Roda com uma sala simulada ou com a placa de
+  som.
 
-Cada roteiro tem de seis a sete exercícios. As demonstrações aparecem
+Cada roteiro tem de seis a oito exercícios. As demonstrações aparecem
 com controles deslizantes do próprio notebook, por
 ``pytta.edu.notebook.show``, quando o ``ipywidgets`` está instalado.
 
