@@ -192,6 +192,9 @@ Modules:
     * pytta.machinery:
         rotating machinery: order tracking, speed maps and bearing envelope analysis;
 
+    * pytta.features:
+        audio features: mel spectrogram, MFCC and onset detection;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -269,6 +272,7 @@ from . import adaptive
 from . import localization
 from . import modal
 from . import machinery
+from . import features
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -331,6 +335,7 @@ __all__ = [  # Apps
            'localization',
            'modal',
            'machinery',
+           'features',
            'rooms',
 
            # Functions

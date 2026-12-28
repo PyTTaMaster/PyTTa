@@ -38,6 +38,8 @@ TOOLS = (
      'Walsh-Hadamard, cepstrum, Hilbert envelope and wavelets on test signals'),
     ('Processing', 'Adaptive filters', 'pytta.adaptive', 'AdaptivePanel',
      'An adaptive filter learning an unknown system: LMS, NLMS and RLS'),
+    ('Processing', 'Audio features', 'pytta.features', 'FeaturesPanel',
+     'Mel spectrogram, MFCC and onsets of a short melody'),
     ('Measurement', 'Source localization', 'pytta.localization', 'ArrayPanel',
      'Direction of a source with a microphone array: delay-and-sum map'),
     ('Measurement', 'Modal analysis', 'pytta.modal', 'ModalPanel',

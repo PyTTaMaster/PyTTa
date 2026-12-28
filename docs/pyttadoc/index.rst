@@ -105,5 +105,6 @@ Modules:
    localization
    modal
    machinery
+   features
    edu_pt
    properties
