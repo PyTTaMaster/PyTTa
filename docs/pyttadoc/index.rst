@@ -97,5 +97,6 @@ Modules:
    iec61260
    hearing
    gammatone
+   masking
    edu_pt
    properties

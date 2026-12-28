@@ -171,6 +171,9 @@ Modules:
     * pytta.gammatone:
         gammatone filterbank on the ERB-rate scale;
 
+    * pytta.masking:
+        masking by the power spectrum model with roex auditory filters;
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -241,6 +244,7 @@ from . import microphone
 from . import iec61260
 from . import hearing
 from . import gammatone
+from . import masking
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -296,6 +300,7 @@ __all__ = [  # Apps
            'iec61260',
            'hearing',
            'gammatone',
+           'masking',
            'rooms',
 
            # Functions
