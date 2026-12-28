@@ -216,6 +216,12 @@ Modules:
     * pytta.diffusion:
         diffusion coefficient of surfaces and a model of Schroeder diffusers;
 
+    * pytta.mpp:
+        microperforated panel absorbers (model of Maa);
+
+    * pytta.porousfit:
+        flow resistivity of a porous absorber from its absorption (Delany and Bazley);
+
 
 You can find usage examples in the toolbox's examples folder.
 
@@ -301,6 +307,8 @@ from . import psychophysics
 from . import binaural
 from . import stage
 from . import diffusion
+from . import mpp
+from . import porousfit
 
 from .functions import read_wav, write_wav, merge, split, \
     list_devices, print_devices, get_device_from_user,\
@@ -371,6 +379,8 @@ __all__ = [  # Apps
            'binaural',
            'stage',
            'diffusion',
+           'mpp',
+           'porousfit',
            'rooms',
 
            # Functions

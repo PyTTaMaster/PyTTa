@@ -113,5 +113,7 @@ Modules:
    binaural
    stage
    diffusion
+   mpp
+   porousfit
    edu_pt
    properties

@@ -60,6 +60,10 @@ TOOLS = (
      'Early and late support on a stage, with a shell and the reverberation of the hall'),
     ('Rooms', 'Diffuser', 'pytta.diffusion', 'DiffuserPanel',
      'Polar response and diffusion coefficient of a quadratic residue diffuser'),
+    ('Rooms', 'Microperforated panel', 'pytta.mpp', 'MPPPanel',
+     'Absorption of a microperforated panel in front of a cavity'),
+    ('Rooms', 'Flow resistivity fit', 'pytta.porousfit', 'PorousFitPanel',
+     'Flow resistivity of a porous layer from its measured absorption'),
     ('Teaching', 'Demonstrations', 'pytta.edu.menu', 'Launcher',
      'The menu of the classroom demonstrations of pytta.edu'),
 )
