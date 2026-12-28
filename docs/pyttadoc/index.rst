@@ -64,4 +64,41 @@ Modules:
    functions
    generate
    rooms
+   interop
+   decay
+   nonlinear
+   iso16283
+   iso9613_2
+   speech
+   iso3744
+   uncertainty
+   nbr15575
+   noise_criteria
+   nbr10151
+   occupational
+   hearing_protection
+   intermodulation
+   waterfall
+   excitation
+   compression
+   insitu
+   damping
+   voice
+   studio
+   exchange
+   reports
+   meter
+   validation
+   edu
+   iso3745
+   strength
+   frf
+   latency
+   microphone
+   iec61260
+   hearing
+   gammatone
+   masking
+   headphones
+   edu_pt
    properties
