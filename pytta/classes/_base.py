@@ -60,7 +60,20 @@ class PyTTaObj(RICI):
                  fftDegree=None,
                  timeLength=None,
                  numSamples=None):
-        super().__init__()
+        try:
+            super().__init__()
+        except Exception:
+            # The creation name is a convenience for labels and file
+            # names, found by reading the source line of the caller. When
+            # that fails (object created inside a function, in a
+            # comprehension, from an interactive prompt) the object is
+            # still valid, and takes the name of its class.
+            self.creation_name = type(self).__name__
+            self.creation_module = None
+            self.creation_file = None
+            self.creation_line = None
+            self.creation_function = None
+            self.creation_text = None
         self._samplingRate = samplingRate
         self._freqMin = freqMin
         self._freqMax = freqMax
