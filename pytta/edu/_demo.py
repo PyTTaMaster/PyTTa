@@ -9,6 +9,9 @@ window does is also a method (`set`, `play`, `sound`), so a demonstration
 can be driven from a notebook or a script, and tested without a display.
 """
 
+import csv
+import json
+
 import numpy as np
 
 from ._language import translate
@@ -64,6 +67,20 @@ class Demo(object):
           SubplotSpec `area`, once;
         * `draw()`: redraw the plots from `self.values`, at every change;
         * `sound()`, optional: return (samples, samplingRate) to play.
+
+    Every window has four small buttons at its top left corner, which
+    write to the folder from which Python was started, in files named
+    after the window:
+
+        * Export: the curves on the screen as a table (.csv), with the
+          values of the controls at its top, and the picture (.png);
+        * Code: the Python lines that open the window as it is (.py),
+          to take the calculation to a script;
+        * Store and Recall: the values of the controls, kept in a small
+          file (.json) and brought back.
+
+    The same from a script, with any file name: `export`, `code`,
+    `save_settings`, `load_settings` and `data`.
 
     Parameters (default), (type):
     ------------------------------
@@ -150,6 +167,17 @@ class Demo(object):
                     self.figure.add_subplot(side[count - 1]),
                     translate('Play'))
                 self._playButton.on_clicked(lambda event: self.play())
+        self._toolButtons = {}
+        for column, (name, action) in enumerate((
+                ('Export', self._export_clicked),
+                ('Code', self._code_clicked),
+                ('Store', self._store_clicked),
+                ('Recall', self._recall_clicked))):
+            button = Button(self.figure.add_axes(
+                [0.008 + 0.062 * column, 0.957, 0.056, 0.033]), name)
+            button.label.set_fontsize(8)
+            button.on_clicked(lambda event, action=action: action())
+            self._toolButtons[name] = button
         self.draw()
         self._translate_plots()
         self._apply_theme()
@@ -255,11 +283,14 @@ class Demo(object):
         for radio in self._choiceWidgets.values():
             for label in radio.labels:
                 label.set_color(DARK['text'])
+        buttons = list(self._toolButtons.values())
         if self._has_sound():
-            self._playButton.color = DARK['axes']
-            self._playButton.hovercolor = DARK['grid']
-            self._playButton.ax.set_facecolor(DARK['axes'])
-            self._playButton.label.set_color(DARK['text'])
+            buttons.append(self._playButton)
+        for button in buttons:
+            button.color = DARK['axes']
+            button.hovercolor = DARK['grid']
+            button.ax.set_facecolor(DARK['axes'])
+            button.label.set_color(DARK['text'])
 
     def _changed(self, name, value):
         self._store(name, value)
@@ -291,6 +322,197 @@ class Demo(object):
         self._translate_plots()
         self._apply_theme()
         self.figure.canvas.draw_idle()
+
+    # Taking the work out of the window ----------------------------------
+
+    def _plot_axes(self):
+        # The axes of the plots, without those of the controls.
+        controls = [widget.ax for widget in self._sliderWidgets.values()] \
+            + [widget.ax for widget in self._choiceWidgets.values()] \
+            + [button.ax for button in self._toolButtons.values()]
+        if self._has_sound():
+            controls.append(self._playButton.ax)
+        return [axes for axes in self.figure.axes if axes not in controls]
+
+    def data(self):
+        """
+        The curves on the screen.
+
+        Return (type):
+        --------------
+
+            * curves (list of dict):
+                for each curve of each plot, 'name' (its legend, or a
+                number), 'x label' and 'y label' (those of its plot),
+                and its 'x' and 'y' values. Lines of two points or
+                fewer, which mark a value, are left out, and so are
+                maps and bars: for those, and for results that are not
+                drawn, read the attributes of the window, which
+                `code()` lists.
+        """
+        curves = []
+        for axes in self._plot_axes():
+            for line in axes.lines:
+                try:
+                    x = np.asarray(line.get_xdata(), dtype=float)
+                    y = np.asarray(line.get_ydata(), dtype=float)
+                except (TypeError, ValueError):
+                    continue
+                if x.ndim != 1 or x.size <= 2 or x.size != y.size:
+                    continue
+                label = line.get_label()
+                if not label or label.startswith('_'):
+                    label = 'curve %d' % (len(curves) + 1)
+                curves.append({'name': label, 'x label': axes.get_xlabel(),
+                               'y label': axes.get_ylabel(), 'x': x, 'y': y})
+        return curves
+
+    def export(self, fileName):
+        """
+        Write the curves on the screen as a table.
+
+        Parameters (default), (type):
+        ------------------------------
+
+            * fileName (), (str):
+                a .csv file: lines starting with '#' with the title,
+                the class and the value of each control, then two
+                columns for each curve, its x and its y, with their
+                names in the first row. Curves of different lengths
+                leave empty cells;
+
+        Return (type):
+        --------------
+
+            * numCurves (int):
+                number of curves written.
+        """
+        curves = self.data()
+        with open(fileName, 'w', newline='', encoding='utf-8') as file:
+            file.write('# %s\n# %s.%s\n' % (self.title, type(self).__module__,
+                                           type(self).__name__))
+            for name, value in self.values.items():
+                file.write('# %s = %s\n' % (name, value))
+            writer = csv.writer(file)
+            header = []
+            for curve in curves:
+                header += ['%s | %s' % (curve['x label'] or 'x',
+                                        curve['name']),
+                           '%s | %s' % (curve['y label'] or 'y',
+                                        curve['name'])]
+            writer.writerow(header)
+            longest = max([curve['x'].size for curve in curves] or [0])
+            for row in range(longest):
+                cells = []
+                for curve in curves:
+                    inside = row < curve['x'].size
+                    cells += [repr(float(curve['x'][row])) if inside else '',
+                              repr(float(curve['y'][row])) if inside else '']
+                writer.writerow(cells)
+        return len(curves)
+
+    def results(self):
+        """
+        Names of the results that the window keeps as attributes after
+        each drawing, such as a level or a list of frequencies: numbers,
+        arrays, and lists and dicts of them.
+        """
+        def plain(value, depth=0):
+            if isinstance(value, (bool, int, float, complex, str,
+                                  np.number, np.ndarray)):
+                return True
+            if depth < 2 and isinstance(value, (list, tuple)):
+                return all(plain(item, depth + 1) for item in value[:20])
+            if depth < 2 and isinstance(value, dict):
+                return all(plain(item, depth + 1)
+                           for item in list(value.values())[:20])
+            return False
+        skipped = ('values', 'theme', 'title')
+        return sorted(name for name, value in vars(self).items()
+                      if not name.startswith('_') and name not in skipped
+                      and plain(value))
+
+    def code(self):
+        """
+        Python lines that open this window as it is now, and that name
+        the results it keeps. With `show=False` in place of `show=True`
+        the same lines compute without a window.
+        """
+        cls = type(self)
+        arguments = ''.join(',\n    %s=%r' % (name, value)
+                            for name, value in self.values.items())
+        lines = ['from %s import %s' % (cls.__module__, cls.__name__), '',
+                 'window = %s(\n    show=True%s)' % (cls.__name__, arguments),
+                 '']
+        names = self.results()
+        if names:
+            lines.append('# Results kept by the window:')
+            lines += ['# window.%s' % name for name in names]
+        lines += ['# The curves on the screen: window.data()',
+                  '# As a table: window.export(\'%s.csv\')' % cls.__name__,
+                  '']
+        return '\n'.join(lines)
+
+    def save_settings(self, fileName):
+        """Write the values of the controls to a .json file."""
+        with open(fileName, 'w', encoding='utf-8') as file:
+            json.dump({'class': '%s.%s' % (type(self).__module__,
+                                           type(self).__name__),
+                       'values': self.values}, file, indent=2)
+
+    def load_settings(self, fileName):
+        """Set the controls to the values of a file written by
+        `save_settings` from a window of the same kind."""
+        with open(fileName, encoding='utf-8') as file:
+            content = json.load(file)
+        mine = '%s.%s' % (type(self).__module__, type(self).__name__)
+        if content.get('class') != mine:
+            raise ValueError("The file holds the settings of %s, not of %s."
+                             % (content.get('class'), mine))
+        self.set(**content['values'])
+
+    def _say(self, message):
+        # A word about what a button did, next to the title.
+        self.figure.suptitle('%s   (%s)' % (translate(self.title), message),
+                             fontsize=11)
+        self.message = message
+        self._apply_theme()
+        self.figure.canvas.draw_idle()
+
+    def _attempt(self, action, done):
+        try:
+            action()
+            self._say(done)
+        except Exception as error:
+            self._say('%s: %s' % (type(error).__name__, error))
+
+    def _export_clicked(self):
+        name = type(self).__name__
+
+        def action():
+            self.export(name + '.csv')
+            self.figure.savefig(name + '.png',
+                                facecolor=self.figure.get_facecolor())
+        self._attempt(action, 'exported %s.csv and %s.png' % (name, name))
+
+    def _code_clicked(self):
+        name = type(self).__name__ + '_code.py'
+
+        def action():
+            with open(name, 'w', encoding='utf-8') as file:
+                file.write(self.code())
+            print(self.code())
+        self._attempt(action, 'code written to %s' % name)
+
+    def _store_clicked(self):
+        name = type(self).__name__ + '.json'
+        self._attempt(lambda: self.save_settings(name),
+                      'settings stored in %s' % name)
+
+    def _recall_clicked(self):
+        name = type(self).__name__ + '.json'
+        self._attempt(lambda: self.load_settings(name),
+                      'settings recalled from %s' % name)
 
     def play(self):
         """Play the sound of the demonstration on the default output
