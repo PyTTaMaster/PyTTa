@@ -11,6 +11,7 @@ can be driven from a notebook or a script, and tested without a display.
 
 import csv
 import json
+import os
 
 import numpy as np
 
@@ -316,6 +317,30 @@ class Demo(object):
         # More widgets, for the kinds of window that have them.
         pass
 
+    def _file_row(self, label, action):
+        # A line at the foot of the window: the name of a file and a
+        # Load button that calls `action` with it. What the action
+        # raises is said next to the title.
+        from matplotlib.widgets import Button, TextBox
+        box = TextBox(self.figure.add_axes([0.20, 0.006, 0.52, 0.03]),
+                      label + ' ', initial='')
+        button = Button(self.figure.add_axes([0.74, 0.006, 0.08, 0.03]),
+                        'Load')
+
+        def clicked(event=None):
+            name = box.text.strip()
+            # The name without its folders, which would not fit.
+            short = os.path.basename(name) or 'the file'
+            try:
+                action(name)
+                self._say('loaded %s' % short)
+            except Exception as error:
+                self._say('could not load %s: %s' % (short, error))
+        button.on_clicked(clicked)
+        self._extraButtons.append(button)
+        self._extraAxes += [box.ax, button.ax]
+        return box, clicked
+
     # To be written by the subclass ---------------------------------------
 
     def build(self, area):
@@ -605,10 +630,14 @@ class Demo(object):
         self.set(**content['values'])
 
     def _say(self, message):
-        # A word about what a button did, next to the title.
-        self.figure.suptitle('%s   (%s)' % (translate(self.title), message),
-                             fontsize=11)
+        # A word about what a button did, next to the title, cut where
+        # it would run over the buttons.
         self.message = message
+        room = max(70 - len(translate(self.title)), 20)
+        shown = message if len(message) <= room else message[:room - 3] \
+            + '...'
+        self.figure.suptitle('%s   (%s)' % (translate(self.title), shown),
+                             fontsize=11)
         self._apply_theme()
         self.figure.canvas.draw_idle()
 
@@ -679,24 +708,9 @@ class SoundDemo(Demo):
     soundDuration = 3.
 
     def _build_extras(self):
-        from matplotlib.widgets import Button, TextBox
         self._loaded = None
-        self._soundBox = TextBox(self.figure.add_axes([0.20, 0.006, 0.52,
-                                                       0.03]),
-                                 'Sound file (.wav) ', initial='')
-        self._loadButton = Button(self.figure.add_axes([0.74, 0.006, 0.08,
-                                                        0.03]), 'Load')
-        self._loadButton.on_clicked(lambda event: self._load_clicked())
-        self._extraButtons.append(self._loadButton)
-        self._extraAxes += [self._soundBox.ax, self._loadButton.ax]
-
-    def _load_clicked(self):
-        name = self._soundBox.text.strip()
-        try:
-            self.load_sound(name)
-            self._say('loaded %s' % name)
-        except Exception as error:
-            self._say('could not load %s: %s' % (name or 'the file', error))
+        self._soundBox, self._load_clicked = self._file_row(
+            'Sound file (.wav)', self.load_sound)
 
     def load_sound(self, fileName):
         """Take a WAV file as the signal of the window, and choose
